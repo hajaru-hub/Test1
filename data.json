@@ -1965,7 +1965,7 @@
   {
     "Brand": "DELL",
     "Category": "LAPTOP",
-    "Company": "RLSB TH",
+    "Company": "RLSB",
     "DatePurchase": "2025-05-13",
     "ID": 258,
     "Model": "Latitude 3450",
@@ -2260,5 +2260,18 @@
     "StaffID": "RLE-0002",
     "Status": "In Use",
     "Workbase": "KL"
+  },
+  {
+    "Brand": null,
+    "Category": "",
+    "Company": "RLSB TH",
+    "DatePurchase": null,
+    "ID": 285,
+    "Model": null,
+    "Name": "SUKHUM SAIYAWAT",
+    "SerialNumber": null,
+    "StaffID": "RLTH001",
+    "Status": null,
+    "Workbase": "TH"
   }
 ]
