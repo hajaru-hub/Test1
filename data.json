@@ -1664,14 +1664,14 @@
     "Workbase": "LBU"
   },
   {
-    "Brand": null,
+    "Brand": "DELL",
     "Category": "LAPTOP",
     "Company": "RLSB",
     "DatePurchase": "2021-09-24",
     "ID": 221,
-    "Model": null,
+    "Model": "Vostro 5410",
     "Name": "SPENCER ANAK KANA",
-    "SerialNumber": null,
+    "SerialNumber": "77QCFG3",
     "StaffID": "RL-0156",
     "Status": "In Use",
     "Workbase": "MY"
@@ -2273,5 +2273,18 @@
     "StaffID": "RLTH001",
     "Status": null,
     "Workbase": "TH"
+  },
+  {
+    "Brand": null,
+    "Category": "",
+    "Company": null,
+    "DatePurchase": null,
+    "ID": 286,
+    "Model": null,
+    "Name": null,
+    "SerialNumber": null,
+    "StaffID": "",
+    "Status": null,
+    "Workbase": null
   }
 ]
