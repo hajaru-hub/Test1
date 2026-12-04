@@ -227,10 +227,10 @@
     "DatePurchase": "2023-10-20",
     "ID": 20,
     "Model": "Latitude 3440",
-    "Name": "MUHAMMAD AFIQ BIN AZAMI",
+    "Name": null,
     "SerialNumber": "H40TGX3",
-    "StaffID": "RLE-0047",
-    "Status": "In Use",
+    "StaffID": "",
+    "Status": "In Stock",
     "Workbase": "KL"
   },
   {
