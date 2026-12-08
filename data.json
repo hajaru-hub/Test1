@@ -2299,5 +2299,18 @@
     "StaffID": "PMAX016",
     "Status": "In Use",
     "Workbase": "KSA"
+  },
+  {
+    "Brand": "LENOVO",
+    "Category": "LAPTOP",
+    "Company": "PMAX",
+    "DatePurchase": "2024-01-23",
+    "ID": 292,
+    "Model": "THINKPAD E14 GEN 5",
+    "Name": "JESSE IWELOMEN",
+    "SerialNumber": "PF4TSB5T",
+    "StaffID": "PMAX014",
+    "Status": "In Use",
+    "Workbase": "KSA"
   }
 ]
