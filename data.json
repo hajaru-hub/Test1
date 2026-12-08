@@ -2312,5 +2312,18 @@
     "StaffID": "PMAX014",
     "Status": "In Use",
     "Workbase": "KSA"
+  },
+  {
+    "Brand": "LENOVO",
+    "Category": "LAPTOP",
+    "Company": "PMAX",
+    "DatePurchase": "2025-04-22",
+    "ID": 293,
+    "Model": "THINKPAD E14 GEN 2",
+    "Name": "MUHANNAD EL-SAYED",
+    "SerialNumber": "PF31E1RQ",
+    "StaffID": "PMAX017",
+    "Status": "In Use",
+    "Workbase": "KSA"
   }
 ]
