@@ -2273,5 +2273,18 @@
     "StaffID": "",
     "Status": null,
     "Workbase": null
+  },
+  {
+    "Brand": null,
+    "Category": "",
+    "Company": "PMAX",
+    "DatePurchase": "2025-08-11",
+    "ID": 290,
+    "Model": null,
+    "Name": "MARWAN AL-MANSOUR",
+    "SerialNumber": null,
+    "StaffID": "PMAX015",
+    "Status": "In Use",
+    "Workbase": "KSA"
   }
 ]
