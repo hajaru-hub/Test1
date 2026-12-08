@@ -767,14 +767,14 @@
     "Workbase": "LBU"
   },
   {
-    "Brand": null,
-    "Category": "",
+    "Brand": "LENOVO",
+    "Category": "LAPTOP",
     "Company": "PMAX",
     "DatePurchase": "2025-08-17",
     "ID": 144,
-    "Model": null,
+    "Model": "THINKPAD E14 GEN 2",
     "Name": "KHAIRUSAZWAN BIN MOHAMED HANAPI",
-    "SerialNumber": null,
+    "SerialNumber": "PF3RJ7NA",
     "StaffID": "PMAX006",
     "Status": "In Use",
     "Workbase": "TGN"
