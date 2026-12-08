@@ -770,14 +770,14 @@
     "Brand": null,
     "Category": "",
     "Company": "PMAX",
-    "DatePurchase": null,
+    "DatePurchase": "2025-08-17",
     "ID": 144,
     "Model": null,
     "Name": "KHAIRUSAZWAN BIN MOHAMED HANAPI",
     "SerialNumber": null,
     "StaffID": "PMAX006",
     "Status": "In Use",
-    "Workbase": null
+    "Workbase": "TGN"
   },
   {
     "Brand": "LENOVO",
@@ -817,32 +817,6 @@
     "StaffID": "PMAX009",
     "Status": "In Use",
     "Workbase": "IDN"
-  },
-  {
-    "Brand": null,
-    "Category": "",
-    "Company": "PMAX",
-    "DatePurchase": null,
-    "ID": 148,
-    "Model": null,
-    "Name": "KONGPOP KUMNERDPET",
-    "SerialNumber": null,
-    "StaffID": "PMAX010",
-    "Status": "In Use",
-    "Workbase": null
-  },
-  {
-    "Brand": null,
-    "Category": "",
-    "Company": "PMAX",
-    "DatePurchase": null,
-    "ID": 149,
-    "Model": null,
-    "Name": "HENDRIK JEFRY SAHERTIAN",
-    "SerialNumber": null,
-    "StaffID": "PMAX011",
-    "Status": "In Use",
-    "Workbase": null
   },
   {
     "Brand": null,
