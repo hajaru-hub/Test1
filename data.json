@@ -2286,5 +2286,18 @@
     "StaffID": "PMAX015",
     "Status": "In Use",
     "Workbase": "KSA"
+  },
+  {
+    "Brand": "LENOVO",
+    "Category": "",
+    "Company": "PMAX",
+    "DatePurchase": "2024-02-18",
+    "ID": 291,
+    "Model": "THINKPAD E14 GEN 5",
+    "Name": "MOHAMMED TAG ELSER",
+    "SerialNumber": "PF4TXXGX",
+    "StaffID": "PMAX016",
+    "Status": "In Use",
+    "Workbase": "KSA"
   }
 ]
