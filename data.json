@@ -819,17 +819,17 @@
     "Workbase": "IDN"
   },
   {
-    "Brand": null,
-    "Category": "",
+    "Brand": "LENOVO",
+    "Category": "LAPTOP",
     "Company": "PMAX",
     "DatePurchase": "2025-08-17",
     "ID": 150,
-    "Model": null,
+    "Model": "THINKPAD E14 GEN 2",
     "Name": "MOHAMMED ALI HUSSEIN YOUSUF",
-    "SerialNumber": null,
+    "SerialNumber": "PF3RKBTA",
     "StaffID": "PMAX012",
     "Status": "In Use",
-    "Workbase": null
+    "Workbase": "KSA"
   },
   {
     "Brand": "LENOVO",
