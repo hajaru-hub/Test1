@@ -793,17 +793,17 @@
     "Workbase": "KSA"
   },
   {
-    "Brand": null,
-    "Category": "",
+    "Brand": "LENOVO",
+    "Category": "LAPTOP",
     "Company": "PMAX",
     "DatePurchase": "2025-08-12",
     "ID": 146,
-    "Model": null,
+    "Model": "THINKPAD E14 GEN 2",
     "Name": "TUSHAR KHANDELWAL",
-    "SerialNumber": null,
+    "SerialNumber": "PF3RESBY",
     "StaffID": "PMAX008",
     "Status": "In Use",
-    "Workbase": null
+    "Workbase": "KSA"
   },
   {
     "Brand": "LENOVO",
