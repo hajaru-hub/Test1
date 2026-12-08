@@ -2275,14 +2275,14 @@
     "Workbase": null
   },
   {
-    "Brand": null,
-    "Category": "",
+    "Brand": "LENOVO",
+    "Category": "LAPTOP",
     "Company": "PMAX",
     "DatePurchase": "2025-08-11",
     "ID": 290,
-    "Model": null,
+    "Model": "THINKPAD E14 GEN 2",
     "Name": "MARWAN AL-MANSOUR",
-    "SerialNumber": null,
+    "SerialNumber": "PF3RPYX1",
     "StaffID": "PMAX015",
     "Status": "In Use",
     "Workbase": "KSA"
