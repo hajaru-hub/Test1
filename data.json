@@ -1848,7 +1848,7 @@
   {
     "Brand": "DELL",
     "Category": "LAPTOP",
-    "Company": "RLSB",
+    "Company": "RLEB",
     "DatePurchase": "2018-05-06",
     "ID": 244,
     "Model": "VOSTRO 5481",
@@ -1874,11 +1874,11 @@
   {
     "Brand": "DELL",
     "Category": "LAPTOP",
-    "Company": "RLEB",
+    "Company": "RLSB",
     "DatePurchase": "2019-12-16",
     "ID": 247,
     "Model": "VOSTRO 5490",
-    "Name": "LAPTOP SPARE 02 (VOSTRO)",
+    "Name": "LAPTOP SPARE 02 (VOSTRO 5490)",
     "SerialNumber": "D7M5HW2",
     "StaffID": "",
     "Status": "In Stock",
