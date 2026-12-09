@@ -1254,10 +1254,10 @@
     "DatePurchase": "2020-01-06",
     "ID": 190,
     "Model": "VOSTRO 5490",
-    "Name": "SOLLEH BIN HASSAN",
+    "Name": "SPARE - VOSTRO 5490",
     "SerialNumber": "C8X9PT2",
-    "StaffID": "RL-0091",
-    "Status": "Repair",
+    "StaffID": "",
+    "Status": "In Stock",
     "Workbase": "KL"
   },
   {
@@ -2247,32 +2247,6 @@
     "StaffID": "RLTH001",
     "Status": null,
     "Workbase": "TH"
-  },
-  {
-    "Brand": null,
-    "Category": "",
-    "Company": null,
-    "DatePurchase": null,
-    "ID": 286,
-    "Model": null,
-    "Name": null,
-    "SerialNumber": null,
-    "StaffID": "",
-    "Status": null,
-    "Workbase": null
-  },
-  {
-    "Brand": null,
-    "Category": "",
-    "Company": null,
-    "DatePurchase": null,
-    "ID": 289,
-    "Model": null,
-    "Name": null,
-    "SerialNumber": null,
-    "StaffID": "",
-    "Status": null,
-    "Workbase": null
   },
   {
     "Brand": "LENOVO",
