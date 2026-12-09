@@ -760,7 +760,7 @@
     "DatePurchase": "2024-01-23",
     "ID": 143,
     "Model": "THINKPAD E14 GEN 5",
-    "Name": null,
+    "Name": "SPARE - LENOVO PMAX",
     "SerialNumber": "PF4TXYE9",
     "StaffID": "",
     "Status": "In Stock",
@@ -1848,7 +1848,7 @@
   {
     "Brand": "DELL",
     "Category": "LAPTOP",
-    "Company": "RLEB",
+    "Company": "RLSB",
     "DatePurchase": "2018-05-06",
     "ID": 244,
     "Model": "VOSTRO 5481",
