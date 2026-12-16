@@ -9,7 +9,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- PDF & Excel Export Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
 
   <style>
     :root {
@@ -42,13 +47,70 @@
     .form-select, .form-control { background: #fff; border-radius: 10px; border: 1px solid rgba(107, 70, 155, 0.18); padding: 7px 12px; font-size: 0.88rem; font-weight: 600; }
     
     .btn-reset {
-      background: linear-gradient(135deg, #6b469b 0%, #4a2e71 100%);
-      color: #fff; font-weight: 600; font-size: 0.75rem; border-radius: 10px; padding: 9px 20px; border: none;
+      background: #ffffff;
+      color: #6b469b;
+      font-weight: 600;
+      font-size: 0.75rem;
+      border-radius: 10px;
+      padding: 8px 16px;
+      border: 1px solid rgba(107, 70, 155, 0.35);
+      transition: all 0.18s ease;
     }
 
     .btn-reset:hover {
+      background: #f5f0fb;
+      color: #4a2e71;
+      border-color: #6b469b;
+    }
+
+    .btn-export {
+      background: linear-gradient(135deg, #6b469b 0%, #4a2e71 100%);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.75rem;
+      border-radius: 10px;
+      padding: 9px 18px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(107, 70, 155, 0.22);
+      transition: all 0.18s ease;
+    }
+
+    .btn-export:hover, .btn-export:focus, .btn-export.show {
       background: linear-gradient(135deg, #593983 0%, #3d255e 100%);
       color: #fff;
+    }
+
+    .export-menu {
+      border-radius: 12px;
+      border: 1px solid rgba(107, 70, 155, 0.16);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+      padding: 6px;
+      min-width: 245px;
+    }
+
+    .export-menu .dropdown-item {
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .export-menu .dropdown-item small {
+      font-weight: 400;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .export-menu .dropdown-item:hover {
+      background: #f5f0fb;
+      color: #4a2e71;
     }
 
     .kpi-title { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
@@ -120,15 +182,39 @@
           <select id="filter-category" class="form-select" onchange="applyFilters()"><option value="All">All</option></select>
         </div>
         <div class="filter-group">
-          <div class="filter-label">Asset Age</div>
+          <div class="filter-label">Age / Warranty</div>
           <select id="filter-age" class="form-select" onchange="applyFilters()">
             <option value="All">All</option>
             <option value="Over5">Over 5 Years</option>
             <option value="Under5">Under 5 Years</option>
+            <option value="WarrantyExpired">Warranty Expired</option>
           </select>
         </div>
-        <div class="ms-auto">
+        <div class="ms-auto d-flex align-items-center gap-2">
           <button class="btn btn-reset text-uppercase" onclick="resetFilters()">Reset Filters</button>
+          <div class="dropdown">
+            <button class="btn btn-export dropdown-toggle text-uppercase" type="button" id="btn-export-report" data-bs-toggle="dropdown" aria-expanded="false">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+              </svg>
+              Export Report
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end export-menu" aria-labelledby="btn-export-report">
+              <li>
+                <button class="dropdown-item" type="button" onclick="exportPDFReport()">
+                  <span>Export as PDF (.pdf)</span>
+                  <small>Executive report with logo, charts &amp; table</small>
+                </button>
+              </li>
+              <li>
+                <button class="dropdown-item" type="button" onclick="exportExcelReport()">
+                  <span>Export as Excel (.xlsx)</span>
+                  <small>Multi-sheet workbook (Summary &amp; Assets)</small>
+                </button>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -216,14 +302,90 @@
   </div>
 
   <script>
-    const CONFIG = { pollIntervalSeconds: 30 };
+    const CONFIG = {
+      pollIntervalSeconds: 30,
+      // Built-in company logo for all users:
+      // Upload your logo.png to your GitHub Pages repo OR paste a Base64 Data URL ("data:image/png;base64,...") here
+      companyLogoUrl: "https://hajaru-hub.github.io/Test1/logo.png"
+    };
+
     const PALETTE = ["#6b469b", "#0284c7", "#0d9488", "#ea580c", "#4f46e5", "#059669", "#d97706", "#475569", "#2563eb"];
 
     let rawListItems = [];
+    let currentFilteredItems = [];
     let duplicateSerialSet = new Set();
     let chartStatusInstance = null;
     let chartCompanyInstance = null;
     let chartWorkbaseInstance = null;
+    let cachedLogoData = null;
+
+    function createDefaultEmblemLogo() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 240;
+      canvas.height = 140;
+      const ctx = canvas.getContext("2d");
+
+      // Subtle purple emblem badge + RLIT monogram
+      ctx.fillStyle = "#f5f0fb";
+      ctx.beginPath();
+      ctx.roundRect(10, 12, 220, 116, 18);
+      ctx.fill();
+
+      ctx.fillStyle = "#6b469b";
+      ctx.font = "bold 54px 'Segoe UI', Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("RLIT", 120, 62);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "bold 16px 'Segoe UI', Arial, sans-serif";
+      ctx.fillText("IT INVENTORY", 120, 104);
+
+      return {
+        dataUrl: canvas.toDataURL("image/png"),
+        width: canvas.width,
+        height: canvas.height
+      };
+    }
+
+    function resolveCompanyLogo() {
+      if (cachedLogoData) return Promise.resolve(cachedLogoData);
+
+      return new Promise((resolve) => {
+        const logoSrc = (CONFIG.companyLogoUrl || "").trim();
+        if (!logoSrc) {
+          cachedLogoData = createDefaultEmblemLogo();
+          resolve(cachedLogoData);
+          return;
+        }
+
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = function () {
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = img.naturalWidth || 240;
+            canvas.height = img.naturalHeight || 140;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            cachedLogoData = {
+              dataUrl: canvas.toDataURL("image/png"),
+              width: canvas.width,
+              height: canvas.height
+            };
+            resolve(cachedLogoData);
+          } catch (e) {
+            cachedLogoData = createDefaultEmblemLogo();
+            resolve(cachedLogoData);
+          }
+        };
+        img.onerror = function () {
+          cachedLogoData = createDefaultEmblemLogo();
+          resolve(cachedLogoData);
+        };
+        img.src = logoSrc;
+      });
+    }
 
     function parseFieldValue(val) {
       if (val === null || val === undefined) return "N/A";
@@ -237,10 +399,11 @@
       return (str === "" || str === "null" || str === "undefined") ? "N/A" : str;
     }
 
-    function parsePurchaseDate(rawDateVal) {
+    function parseFlexibleDate(rawDateVal) {
       const dateStr = parseFieldValue(rawDateVal);
       if (dateStr === "N/A") return null;
 
+      // Support DD/MM/YYYY or DD-MM-YYYY
       const dmyMatch = dateStr.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
       if (dmyMatch) {
         const parsed = new Date(Number(dmyMatch[3]), Number(dmyMatch[2]) - 1, Number(dmyMatch[1]));
@@ -249,6 +412,37 @@
 
       const parsed = new Date(dateStr);
       return isNaN(parsed.getTime()) ? null : parsed;
+    }
+
+    function formatDisplayDate(dateObj) {
+      if (!dateObj) return "N/A";
+      const dd = String(dateObj.getDate()).padStart(2, "0");
+      const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const yyyy = dateObj.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    function getWarrantyInfo(warrantyDateObj) {
+      if (!warrantyDateObj) {
+        return { text: "N/A", state: "none", label: "N/A" };
+      }
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const expDate = new Date(warrantyDateObj);
+      expDate.setHours(0, 0, 0, 0);
+
+      const in90Days = new Date(today);
+      in90Days.setDate(in90Days.getDate() + 90);
+
+      const formatted = formatDisplayDate(expDate);
+      if (expDate < today) {
+        return { text: formatted, state: "expired", label: "Expired" };
+      }
+      if (expDate <= in90Days) {
+        return { text: formatted, state: "expiring", label: "Expiring Soon" };
+      }
+      return { text: formatted, state: "valid", label: "Active" };
     }
 
     async function fetchLocalData() {
@@ -274,7 +468,11 @@
         rawListItems = items
           .map(item => {
             const rawDate = item.DatePurchase || item.DATEPURCHASE || item.DATE_x0020_PURCHASE || item['DATE PURCHASE'] || item.Date_x0020_Purchase || item.PurchaseDate;
-            const parsedDate = parsePurchaseDate(rawDate);
+            const parsedDate = parseFlexibleDate(rawDate);
+
+            const rawWarranty = item.WarrantyExpiry || item.WARRANTYEXPIRY || item.WARRANTY_x0020_EXPIRY || item['WARRANTY EXPIRY'] || item.Warranty_x0020_Expiry || item.WarrantyDate || item.WARRANTY_x0020_DATE || item['WARRANTY DATE'] || item.Warranty_x0020_Date || item.ExpiryDate || item.EXPIRY_x0020_DATE;
+            const parsedWarranty = parseFlexibleDate(rawWarranty);
+            const warrantyInfo = getWarrantyInfo(parsedWarranty);
 
             return {
               ID: item.ID || item.No || item.Id,
@@ -287,6 +485,10 @@
               SerialNumber: parseFieldValue(item.SerialNumber || item.SERIAL_x0020_NUMBER || item['SERIAL NUMBER'] || item.SerialNo || item['SERIAL NO'] || item.Serial_x0020_Number),
               Workbase: parseFieldValue(item.Workbase || item.WorkBase || item['WORK BASE'] || item.WORK_x0020_BASE || item.Work_x0020_Base),
               Category: parseFieldValue(item.Category || item.CATEGORY),
+              DatePurchase: formatDisplayDate(parsedDate),
+              WarrantyExpiry: warrantyInfo.text,
+              WarrantyState: warrantyInfo.state,
+              WarrantyStatusLabel: warrantyInfo.label,
               hasValidDate: parsedDate !== null,
               isOver5Years: parsedDate !== null && parsedDate < fiveYearsAgo
             };
@@ -387,11 +589,13 @@
         const catMatch = catVal === "All" || item.Category === catVal;
         const ageMatch = ageVal === "All" ||
           (ageVal === "Over5" && item.hasValidDate && item.isOver5Years) ||
-          (ageVal === "Under5" && item.hasValidDate && !item.isOver5Years);
+          (ageVal === "Under5" && item.hasValidDate && !item.isOver5Years) ||
+          (ageVal === "WarrantyExpired" && item.WarrantyState === "expired");
 
         return textMatch && cMatch && wMatch && sMatch && catMatch && ageMatch;
       });
 
+      currentFilteredItems = filtered;
       updateKPIs(filtered);
       renderTable(filtered);
       if (typeof Chart !== 'undefined') renderCharts(filtered);
@@ -407,7 +611,7 @@
       applyFilters();
     }
 
-    function updateKPIs(items) {
+    function calculateKPIs(items) {
       const ignoredStaffValues = ["N/A", "NA", "-", "NONE", "SPARE", "IN STOCK", "STOCK", "UNKNOWN", "TBD", "0"];
       const uniqueStaffIds = new Set(
         items
@@ -415,10 +619,21 @@
           .filter(id => id && !ignoredStaffValues.includes(id))
       );
 
-      document.getElementById("kpi-total").innerText   = uniqueStaffIds.size;
-      document.getElementById("kpi-inuse").innerText   = items.filter(i => i.Status.toLowerCase() === "in use").length;
-      document.getElementById("kpi-instock").innerText = items.filter(i => ["in stock", "available"].includes(i.Status.toLowerCase())).length;
-      document.getElementById("kpi-repair").innerText  = items.filter(i => i.Status.toLowerCase() === "repair").length;
+      return {
+        totalStaff: uniqueStaffIds.size,
+        inUse: items.filter(i => i.Status.toLowerCase() === "in use").length,
+        inStock: items.filter(i => ["in stock", "available"].includes(i.Status.toLowerCase())).length,
+        repair: items.filter(i => i.Status.toLowerCase() === "repair").length,
+        expiredWarranties: items.filter(i => i.WarrantyState === "expired").length
+      };
+    }
+
+    function updateKPIs(items) {
+      const kpis = calculateKPIs(items);
+      document.getElementById("kpi-total").innerText   = kpis.totalStaff;
+      document.getElementById("kpi-inuse").innerText   = kpis.inUse;
+      document.getElementById("kpi-instock").innerText = kpis.inStock;
+      document.getElementById("kpi-repair").innerText  = kpis.repair;
     }
 
     function getBadgeClass(status) {
@@ -492,7 +707,424 @@
       });
     }
 
+    function getActiveFiltersSummary() {
+      const filters = [];
+      const company  = document.getElementById("filter-company").value;
+      const workbase = document.getElementById("filter-workbase").value;
+      const status   = document.getElementById("filter-status").value;
+      const category = document.getElementById("filter-category").value;
+      const ageEl    = document.getElementById("filter-age");
+      const ageLabel = ageEl.options[ageEl.selectedIndex].text;
+      const search   = document.getElementById("filter-search").value.trim();
+
+      if (company !== "All")  filters.push(`Company: ${company}`);
+      if (workbase !== "All") filters.push(`Work Base: ${workbase}`);
+      if (status !== "All")   filters.push(`Status: ${status}`);
+      if (category !== "All") filters.push(`Category: ${category}`);
+      if (ageEl.value !== "All") filters.push(`Lifecycle/Warranty: ${ageLabel}`);
+      if (search) filters.push(`Search: "${search}"`);
+
+      return filters.length ? filters.join("  |  ") : "All Records (No Filters Applied)";
+    }
+
+    function getReportFilename(ext) {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      return `RLIT_IT_Inventory_Report_${yyyy}-${mm}-${dd}.${ext}`;
+    }
+
+    async function exportPDFReport() {
+      if (!currentFilteredItems.length) {
+        alert("No inventory records match the current filters to export.");
+        return;
+      }
+
+      const logoData = await resolveCompanyLogo();
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const margin = 14;
+      const contentWidth = pageWidth - margin * 2;
+      const generatedAt = new Date().toLocaleString("en-GB", {
+        day: "2-digit", month: "short", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+
+      // 1. Branded Header Banner with Built-In Company Logo
+      doc.setFillColor(107, 70, 155); // #6b469b
+      doc.rect(0, 0, pageWidth, 27, "F");
+
+      let titleStartX = margin;
+
+      if (logoData && logoData.dataUrl) {
+        const boxX = margin;
+        const boxY = 4;
+        const boxW = 28;
+        const boxH = 19;
+
+        doc.setFillColor(255, 255, 255);
+        doc.roundedRect(boxX, boxY, boxW, boxH, 2.2, 2.2, "F");
+
+        const pad = 2;
+        const availW = boxW - pad * 2;
+        const availH = boxH - pad * 2;
+        const ratio = Math.min(availW / (logoData.width || 240), availH / (logoData.height || 140));
+        const imgW = (logoData.width || 240) * ratio;
+        const imgH = (logoData.height || 140) * ratio;
+        const imgX = boxX + (boxW - imgW) / 2;
+        const imgY = boxY + (boxH - imgH) / 2;
+
+        doc.addImage(logoData.dataUrl, "PNG", imgX, imgY, imgW, imgH);
+        titleStartX = boxX + boxW + 6;
+      }
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(15.5);
+      doc.text("RLIT STAFF IT INVENTORY REPORT", titleStartX, 12.5);
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.8);
+      doc.setTextColor(233, 224, 247);
+      doc.text("Executive Asset Summary & Audit Listing", titleStartX, 19.5);
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(8.5);
+      doc.text(`Generated: ${generatedAt}`, pageWidth - margin, 12.5, { align: "right" });
+      doc.text(`Total Assets in Report: ${currentFilteredItems.length}`, pageWidth - margin, 19.5, { align: "right" });
+
+      let cursorY = 32;
+
+      // 2. Active Filter Summary Strip
+      doc.setFillColor(248, 249, 252);
+      doc.setDrawColor(226, 232, 240);
+      doc.roundedRect(margin, cursorY, contentWidth, 9, 2, 2, "FD");
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(7.5);
+      doc.setTextColor(107, 70, 155);
+      doc.text("SCOPE:", margin + 3, cursorY + 5.7);
+
+      doc.setFont("helvetica", "normal");
+      doc.setTextColor(51, 65, 85);
+      const filterText = doc.splitTextToSize(getActiveFiltersSummary(), contentWidth - 22)[0];
+      doc.text(filterText, margin + 17, cursorY + 5.7);
+
+      cursorY += 13;
+
+      // 3. KPI Summary Cards
+      const kpis = calculateKPIs(currentFilteredItems);
+      const kpiCards = [
+        { label: "TOTAL STAFF", value: String(kpis.totalStaff), accent: [107, 70, 155] },
+        { label: "IN USE", value: String(kpis.inUse), accent: [37, 99, 235] },
+        { label: "IN STOCK / AVAILABLE", value: String(kpis.inStock), accent: [22, 163, 74] },
+        { label: "UNDER REPAIR", value: String(kpis.repair), accent: [79, 70, 229] }
+      ];
+
+      const cardGap = 4;
+      const cardWidth = (contentWidth - cardGap * 3) / 4;
+      const cardHeight = 19;
+
+      kpiCards.forEach((card, idx) => {
+        const x = margin + idx * (cardWidth + cardGap);
+        doc.setFillColor(255, 255, 255);
+        doc.setDrawColor(226, 232, 240);
+        doc.roundedRect(x, cursorY, cardWidth, cardHeight, 2, 2, "FD");
+
+        doc.setFillColor(...card.accent);
+        doc.rect(x, cursorY, 1.8, cardHeight, "F");
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(7.2);
+        doc.setTextColor(...card.accent);
+        doc.text(card.label, x + 5, cursorY + 6.5);
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(15);
+        doc.setTextColor(15, 23, 42);
+        doc.text(card.value, x + 5, cursorY + 15);
+      });
+
+      cursorY += cardHeight + 5;
+
+      // 4. Duplicate Serial Alert Callout (if any exist in current view)
+      const filteredDups = [...new Set(
+        currentFilteredItems
+          .map(i => i.SerialNumber.trim())
+          .filter(sn => duplicateSerialSet.has(sn.toUpperCase()))
+      )];
+
+      if (filteredDups.length > 0) {
+        doc.setFillColor(254, 242, 242);
+        doc.setDrawColor(252, 165, 165);
+        doc.roundedRect(margin, cursorY, contentWidth, 9, 2, 2, "FD");
+        doc.setFillColor(220, 38, 38);
+        doc.rect(margin, cursorY, 1.8, 9, "F");
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(7.5);
+        doc.setTextColor(153, 27, 27);
+        const dupMsg = doc.splitTextToSize(`DUPLICATE SERIAL NUMBER ALERT: ${filteredDups.join(", ")}`, contentWidth - 8)[0];
+        doc.text(dupMsg, margin + 4.5, cursorY + 5.7);
+        cursorY += 13;
+      }
+
+      // 5. Embedded Visual Charts (3-column strip)
+      const chartConfigs = [
+        { id: "chartStatus", title: "STATUS SPLIT" },
+        { id: "chartCompany", title: "COMPANY BREAKDOWN" },
+        { id: "chartWorkbase", title: "WORK BASE DISTRIBUTION" }
+      ];
+
+      const chartGap = 4;
+      const chartBoxW = (contentWidth - chartGap * 2) / 3;
+      const chartBoxH = 52;
+
+      chartConfigs.forEach((cfg, idx) => {
+        const x = margin + idx * (chartBoxW + chartGap);
+        doc.setFillColor(255, 255, 255);
+        doc.setDrawColor(226, 232, 240);
+        doc.roundedRect(x, cursorY, chartBoxW, chartBoxH, 2, 2, "FD");
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(7.5);
+        doc.setTextColor(71, 85, 105);
+        doc.text(cfg.title, x + 4, cursorY + 6);
+
+        const canvas = document.getElementById(cfg.id);
+        if (canvas && canvas.width > 0 && canvas.height > 0) {
+          const imgData = canvas.toDataURL("image/png", 1.0);
+          const maxImgW = chartBoxW - 8;
+          const maxImgH = chartBoxH - 11;
+          const ratio = Math.min(maxImgW / canvas.width, maxImgH / canvas.height);
+          const drawW = canvas.width * ratio;
+          const drawH = canvas.height * ratio;
+          const drawX = x + (chartBoxW - drawW) / 2;
+          const drawY = cursorY + 8.5 + (maxImgH - drawH) / 2;
+          doc.addImage(imgData, "PNG", drawX, drawY, drawW, drawH);
+        }
+      });
+
+      cursorY += chartBoxH + 6;
+
+      // 6. Detailed Inventory Table (includes Warranty Expiry)
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9);
+      doc.setTextColor(15, 23, 42);
+      doc.text("DETAILED ASSET INVENTORY", margin, cursorY);
+      cursorY += 3;
+
+      const tableRows = currentFilteredItems.map((item, index) => [
+        index + 1,
+        item.Status,
+        item.Company,
+        item.StaffID,
+        item.Name,
+        item.Category,
+        item.Brand,
+        item.Model,
+        item.SerialNumber,
+        item.Workbase,
+        item.DatePurchase,
+        item.WarrantyExpiry
+      ]);
+
+      doc.autoTable({
+        startY: cursorY,
+        margin: { left: margin, right: margin, bottom: 16 },
+        head: [["#", "Status", "Company", "Staff ID", "Name", "Category", "Brand", "Model", "Serial Number", "Work Base", "Purchased", "Warranty Exp."]],
+        body: tableRows,
+        theme: "grid",
+        styles: {
+          font: "helvetica",
+          fontSize: 7.1,
+          cellPadding: 2.2,
+          textColor: [15, 23, 42],
+          lineColor: [226, 232, 240],
+          lineWidth: 0.2,
+          valign: "middle"
+        },
+        headStyles: {
+          fillColor: [107, 70, 155],
+          textColor: [255, 255, 255],
+          fontStyle: "bold",
+          fontSize: 7.1
+        },
+        alternateRowStyles: {
+          fillColor: [248, 249, 252]
+        },
+        columnStyles: {
+          0: { halign: "center", cellWidth: 8 },
+          1: { fontStyle: "bold", cellWidth: 20 },
+          3: { cellWidth: 18 },
+          4: { fontStyle: "bold" },
+          10: { halign: "center", cellWidth: 19 },
+          11: { halign: "center", cellWidth: 20 }
+        },
+        didParseCell: function (data) {
+          if (data.section === "body") {
+            const rowItem = currentFilteredItems[data.row.index];
+
+            // Color-code Status column
+            if (data.column.index === 1) {
+              const s = String(data.cell.raw || "").toLowerCase();
+              if (s === "in use") data.cell.styles.textColor = [30, 64, 175];
+              else if (s === "in stock" || s === "available") data.cell.styles.textColor = [22, 101, 52];
+              else if (s === "repair") data.cell.styles.textColor = [55, 48, 163];
+            }
+            // Highlight duplicate serial numbers in red
+            if (data.column.index === 8) {
+              const sn = String(data.cell.raw || "").trim().toUpperCase();
+              if (duplicateSerialSet.has(sn)) {
+                data.cell.styles.textColor = [220, 38, 38];
+                data.cell.styles.fontStyle = "bold";
+              }
+            }
+            // Highlight expired or expiring-soon warranty dates
+            if (data.column.index === 11 && rowItem) {
+              if (rowItem.WarrantyState === "expired") {
+                data.cell.styles.textColor = [220, 38, 38];
+                data.cell.styles.fontStyle = "bold";
+              } else if (rowItem.WarrantyState === "expiring") {
+                data.cell.styles.textColor = [217, 119, 6];
+                data.cell.styles.fontStyle = "bold";
+              }
+            }
+          }
+        }
+      });
+
+      // 7. Page Footers on Every Page
+      const totalPages = doc.internal.getNumberOfPages();
+      for (let i = 1; i <= totalPages; i++) {
+        doc.setPage(i);
+        doc.setDrawColor(226, 232, 240);
+        doc.line(margin, pageHeight - 11, pageWidth - margin, pageHeight - 11);
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7.5);
+        doc.setTextColor(100, 116, 139);
+        doc.text("Confidential — RLIT IT Asset Management", margin, pageHeight - 6.5);
+        doc.text(`Page ${i} of ${totalPages}`, pageWidth - margin, pageHeight - 6.5, { align: "right" });
+      }
+
+      doc.save(getReportFilename("pdf"));
+    }
+
+    function exportExcelReport() {
+      if (!currentFilteredItems.length) {
+        alert("No inventory records match the current filters to export.");
+        return;
+      }
+
+      if (typeof XLSX === "undefined") {
+        alert("Excel export library is still loading. Please try again in a moment.");
+        return;
+      }
+
+      const wb = XLSX.utils.book_new();
+      const kpis = calculateKPIs(currentFilteredItems);
+      const generatedAt = new Date().toLocaleString("en-GB", {
+        day: "2-digit", month: "short", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+
+      // Sheet 1: Executive Summary
+      const statusCounts = countByProperty(currentFilteredItems, "Status");
+      const companyCounts = countByProperty(currentFilteredItems, "Company");
+      const workbaseCounts = countByProperty(currentFilteredItems, "Workbase");
+
+      const summaryRows = [
+        ["RLIT STAFF IT INVENTORY REPORT"],
+        ["Generated On", generatedAt],
+        ["Filter Scope", getActiveFiltersSummary()],
+        [],
+        ["EXECUTIVE KPI SUMMARY", "COUNT"],
+        ["Total Unique Staff", kpis.totalStaff],
+        ["Assets In Use", kpis.inUse],
+        ["Assets In Stock / Available", kpis.inStock],
+        ["Assets Under Repair", kpis.repair],
+        ["Expired Warranties", kpis.expiredWarranties],
+        ["Total Filtered Assets", currentFilteredItems.length],
+        [],
+        ["BREAKDOWN BY STATUS", "ASSETS"],
+        ...Object.entries(statusCounts),
+        [],
+        ["BREAKDOWN BY COMPANY", "ASSETS"],
+        ...Object.entries(companyCounts),
+        [],
+        ["BREAKDOWN BY WORK BASE", "ASSETS"],
+        ...Object.entries(workbaseCounts)
+      ];
+
+      const wsSummary = XLSX.utils.aoa_to_sheet(summaryRows);
+      wsSummary["!cols"] = [{ wch: 34 }, { wch: 48 }];
+      XLSX.utils.book_append_sheet(wb, wsSummary, "Executive Summary");
+
+      // Sheet 2: Detailed Asset Inventory (includes Warranty Expiry)
+      const assetHeaders = [
+        "#",
+        "Status",
+        "Company",
+        "Staff ID",
+        "Name",
+        "Category",
+        "Brand",
+        "Model",
+        "Serial Number",
+        "Duplicate Serial",
+        "Work Base",
+        "Purchase Date",
+        "Warranty Expiry",
+        "Warranty Status"
+      ];
+
+      const assetRows = currentFilteredItems.map((item, idx) => {
+        const isDup = duplicateSerialSet.has(item.SerialNumber.trim().toUpperCase());
+        return [
+          idx + 1,
+          item.Status,
+          item.Company,
+          item.StaffID,
+          item.Name,
+          item.Category,
+          item.Brand,
+          item.Model,
+          item.SerialNumber,
+          isDup ? "YES (Duplicate)" : "No",
+          item.Workbase,
+          item.DatePurchase,
+          item.WarrantyExpiry,
+          item.WarrantyStatusLabel
+        ];
+      });
+
+      const wsAssets = XLSX.utils.aoa_to_sheet([assetHeaders, ...assetRows]);
+      wsAssets["!cols"] = [
+        { wch: 5 },  // #
+        { wch: 15 }, // Status
+        { wch: 18 }, // Company
+        { wch: 14 }, // Staff ID
+        { wch: 26 }, // Name
+        { wch: 16 }, // Category
+        { wch: 16 }, // Brand
+        { wch: 22 }, // Model
+        { wch: 22 }, // Serial Number
+        { wch: 16 }, // Duplicate Serial
+        { wch: 18 }, // Work Base
+        { wch: 15 }, // Purchase Date
+        { wch: 16 }, // Warranty Expiry
+        { wch: 16 }  // Warranty Status
+      ];
+
+      XLSX.utils.book_append_sheet(wb, wsAssets, "Asset Inventory");
+      XLSX.writeFile(wb, getReportFilename("xlsx"));
+    }
+
     window.onload = () => {
+      resolveCompanyLogo(); // Preload built-in logo
       loadData();
       setInterval(loadData, CONFIG.pollIntervalSeconds * 1000);
     };
