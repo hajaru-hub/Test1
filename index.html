@@ -304,8 +304,6 @@
   <script>
     const CONFIG = {
       pollIntervalSeconds: 30,
-      // Built-in company logo for all users:
-      // Upload your logo.png to your GitHub Pages repo OR paste a Base64 Data URL ("data:image/png;base64,...") here
       companyLogoUrl: "https://hajaru-hub.github.io/Test1/logo.png"
     };
 
@@ -325,7 +323,6 @@
       canvas.height = 140;
       const ctx = canvas.getContext("2d");
 
-      // Subtle purple emblem badge + RLIT monogram
       ctx.fillStyle = "#f5f0fb";
       ctx.beginPath();
       ctx.roundRect(10, 12, 220, 116, 18);
@@ -403,7 +400,6 @@
       const dateStr = parseFieldValue(rawDateVal);
       if (dateStr === "N/A") return null;
 
-      // Support DD/MM/YYYY or DD-MM-YYYY
       const dmyMatch = dateStr.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
       if (dmyMatch) {
         const parsed = new Date(Number(dmyMatch[3]), Number(dmyMatch[2]) - 1, Number(dmyMatch[1]));
@@ -909,7 +905,7 @@
 
       cursorY += chartBoxH + 6;
 
-      // 6. Detailed Inventory Table (includes Warranty Expiry)
+      // 6. Detailed Inventory Table (Executive Slate Grey Theme, Regular-Weight Names)
       doc.setFont("helvetica", "bold");
       doc.setFontSize(9);
       doc.setTextColor(15, 23, 42);
@@ -939,27 +935,27 @@
         theme: "grid",
         styles: {
           font: "helvetica",
+          fontStyle: "normal",
           fontSize: 7.1,
           cellPadding: 2.2,
-          textColor: [15, 23, 42],
-          lineColor: [226, 232, 240],
+          textColor: [30, 41, 59],
+          lineColor: [203, 213, 225],
           lineWidth: 0.2,
           valign: "middle"
         },
         headStyles: {
-          fillColor: [107, 70, 155],
+          fillColor: [71, 85, 105], // Executive Slate Grey (#475569)
           textColor: [255, 255, 255],
           fontStyle: "bold",
           fontSize: 7.1
         },
         alternateRowStyles: {
-          fillColor: [248, 249, 252]
+          fillColor: [248, 250, 252]
         },
         columnStyles: {
           0: { halign: "center", cellWidth: 8 },
           1: { fontStyle: "bold", cellWidth: 20 },
           3: { cellWidth: 18 },
-          4: { fontStyle: "bold" },
           10: { halign: "center", cellWidth: 19 },
           11: { halign: "center", cellWidth: 20 }
         },
