@@ -7,7 +7,7 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -18,7 +18,12 @@
 
   <style>
     :root {
-      --sp-purple: #6b469b;
+      --brand-purple: #5b3a8b;
+      --brand-purple-dark: #432968;
+      --brand-amber: #f59e0b;
+      --brand-emerald: #10b981;
+      --brand-slate: #94a3b8;
+      --brand-charcoal: #1e293b;
       --text-main: #0f172a;
       --text-muted: #475569;
     }
@@ -26,7 +31,9 @@
     body {
       background: #ffffff;
       min-height: 100vh;
-      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      font-family: 'Inter', 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1, "cv05" 1;
       color: var(--text-main);
       padding: 20px;
       margin: 0;
@@ -34,58 +41,59 @@
     }
 
     .dashboard-card {
-      background: rgba(248, 249, 252, 0.75);
-      border-radius: 16px;
-      border: 1px solid rgba(226, 232, 240, 0.9);
-      box-shadow: 0 8px 30px 0 rgba(107, 70, 155, 0.06);
-      padding: 20px;
+      background: rgba(248, 250, 252, 0.85);
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 20px 0 rgba(15, 23, 42, 0.04);
+      padding: 18px 20px;
       height: 100%;
+      overflow: hidden;
     }
 
     .filter-group { flex: 1; min-width: 120px; }
-    .filter-label { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; }
-    .form-select, .form-control { background: #fff; border-radius: 10px; border: 1px solid rgba(107, 70, 155, 0.18); padding: 7px 12px; font-size: 0.88rem; font-weight: 600; }
+    .filter-label { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 6px; }
+    .form-select, .form-control { background: #fff; border-radius: 10px; border: 1px solid rgba(91, 58, 139, 0.2); padding: 7px 12px; font-size: 0.85rem; font-weight: 500; color: var(--text-main); }
     
     .btn-reset {
       background: #ffffff;
-      color: #6b469b;
+      color: var(--brand-purple);
       font-weight: 600;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       border-radius: 10px;
       padding: 8px 16px;
-      border: 1px solid rgba(107, 70, 155, 0.35);
+      border: 1px solid rgba(91, 58, 139, 0.35);
       transition: all 0.18s ease;
     }
 
     .btn-reset:hover {
       background: #f5f0fb;
-      color: #4a2e71;
-      border-color: #6b469b;
+      color: var(--brand-purple-dark);
+      border-color: var(--brand-purple);
     }
 
     .btn-export {
-      background: linear-gradient(135deg, #6b469b 0%, #4a2e71 100%);
+      background: linear-gradient(135deg, #5b3a8b 0%, #432968 100%);
       color: #fff;
       font-weight: 600;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       border-radius: 10px;
       padding: 9px 18px;
       border: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 4px 12px rgba(107, 70, 155, 0.22);
+      box-shadow: 0 4px 12px rgba(91, 58, 139, 0.2);
       transition: all 0.18s ease;
     }
 
     .btn-export:hover, .btn-export:focus, .btn-export.show {
-      background: linear-gradient(135deg, #593983 0%, #3d255e 100%);
+      background: linear-gradient(135deg, #4c2f75 0%, #352054 100%);
       color: #fff;
     }
 
     .export-menu {
       border-radius: 12px;
-      border: 1px solid rgba(107, 70, 155, 0.16);
+      border: 1px solid rgba(91, 58, 139, 0.16);
       box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
       padding: 6px;
       min-width: 245px;
@@ -110,22 +118,35 @@
 
     .export-menu .dropdown-item:hover {
       background: #f5f0fb;
-      color: #4a2e71;
+      color: var(--brand-purple-dark);
     }
 
-    .kpi-title { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
-    .kpi-value { font-family: 'Lora', Georgia, serif; font-size: 1.75rem; font-weight: 700; margin-top: 6px; }
+    .kpi-card {
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      padding: 16px 18px;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+    }
 
-    .border-accent-purple { border-left: 5px solid #6b469b !important; }
-    .border-accent-blue   { border-left: 5px solid #2563eb !important; }
-    .border-accent-green  { border-left: 5px solid #16a34a !important; }
-    .border-accent-indigo { border-left: 5px solid #4f46e5 !important; }
+    .kpi-title { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.7rem; font-weight: 700; margin-top: 4px; line-height: 1.15; color: var(--text-main); }
+    .kpi-sub   { font-size: 0.72rem; font-weight: 500; color: var(--text-muted); margin-top: 4px; }
+
+    .border-accent-charcoal { border-left: 4px solid #1e293b !important; }
+    .border-accent-purple   { border-left: 4px solid #5b3a8b !important; }
+    .border-accent-emerald  { border-left: 4px solid #10b981 !important; }
+    .border-accent-amber    { border-left: 4px solid #f59e0b !important; }
+    .border-accent-slate    { border-left: 4px solid #94a3b8 !important; }
 
     /* Duplicate Serial Alert (Hidden automatically when no duplicates exist) */
     .duplicate-banner {
       background: #fef2f2;
       border: 1px solid #fecaca;
-      border-left: 5px solid #dc2626;
+      border-left: 4px solid #dc2626;
       border-radius: 12px;
       padding: 10px 16px;
       font-size: 0.82rem;
@@ -139,24 +160,25 @@
       border-radius: 8px;
       padding: 2px 8px;
       font-weight: 700;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       margin: 2px 4px 2px 0;
       cursor: pointer;
     }
     .dup-chip:hover { background: #fecaca; }
 
-    .chart-title { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; margin-bottom: 14px; }
-    .chart-container { position: relative; width: 100%; height: 210px; }
+    .chart-title { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--brand-charcoal); margin-bottom: 12px; }
+    .chart-container { position: relative; width: 100%; height: 215px; }
 
-    .badge-status { font-weight: 600; padding: 5px 12px; border-radius: 12px; font-size: 0.75rem; }
-    .badge-inuse { background-color: #dbeafe; color: #1e40af; }
-    .badge-instock { background-color: #dcfce7; color: #166534; }
-    .badge-repair { background-color: #e0e7ff; color: #3730a3; }
+    .badge-status { font-weight: 600; padding: 4px 11px; border-radius: 999px; font-size: 0.73rem; display: inline-block; }
+    .badge-inuse   { background-color: #f3eefa; color: #5b3a8b; }
+    .badge-instock { background-color: #d1fae5; color: #065f46; }
+    .badge-repair  { background-color: #fef3c7; color: #92400e; }
     .badge-default { background-color: #f1f5f9; color: #475569; }
 
     .table-responsive { max-height: 320px; overflow-y: auto; overflow-x: auto; }
-    .custom-table { font-size: 0.85rem; margin-bottom: 0; min-width: 750px; }
-    .custom-table th { background: #f1f5f9; position: sticky; top: 0; z-index: 2; font-weight: 600; text-transform: uppercase; font-size: 0.72rem; color: var(--text-muted); }
+    .custom-table { font-size: 0.84rem; margin-bottom: 0; min-width: 750px; }
+    .custom-table th { background: #f1f5f9; position: sticky; top: 0; z-index: 2; font-weight: 600; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.03em; color: var(--text-muted); border-bottom: 1px solid #cbd5e1; }
+    .custom-table td { border-bottom: 1px solid #e2e8f0; color: #1e293b; }
   </style>
 </head>
 <body>
@@ -222,30 +244,41 @@
     <!-- Duplicate Serial Alert (Hidden automatically if no duplicates exist) -->
     <div id="duplicate-alert" class="duplicate-banner mb-3 d-none"></div>
 
-    <!-- KPI Cards -->
-    <div class="row g-3 mb-3">
-      <div class="col-md-3">
-        <div class="dashboard-card border-accent-purple">
-          <div class="kpi-title" style="color: #6b469b;">Total Staff</div>
-          <div class="kpi-value" id="kpi-total">0</div>
+    <!-- Reconciled KPI Cards -->
+    <div class="row row-cols-2 row-cols-md-5 g-3 mb-3">
+      <div class="col">
+        <div class="kpi-card border-accent-charcoal">
+          <div class="kpi-title" style="color: #1e293b;">Total Assets</div>
+          <div class="kpi-value" id="kpi-total-assets">0</div>
+          <div class="kpi-sub" id="kpi-total-staff">0 Unique Staff</div>
         </div>
       </div>
-      <div class="col-md-3">
-        <div class="dashboard-card border-accent-blue">
-          <div class="kpi-title" style="color: #2563eb;">In Use</div>
+      <div class="col">
+        <div class="kpi-card border-accent-purple">
+          <div class="kpi-title" style="color: #5b3a8b;">In Use</div>
           <div class="kpi-value" id="kpi-inuse">0</div>
+          <div class="kpi-sub" id="kpi-inuse-pct">0.0% Utilization</div>
         </div>
       </div>
-      <div class="col-md-3">
-        <div class="dashboard-card border-accent-green">
-          <div class="kpi-title" style="color: #16a34a;">In Stock / Available</div>
+      <div class="col">
+        <div class="kpi-card border-accent-emerald">
+          <div class="kpi-title" style="color: #059669;">In Stock</div>
           <div class="kpi-value" id="kpi-instock">0</div>
+          <div class="kpi-sub" id="kpi-instock-pct">0.0% Available</div>
         </div>
       </div>
-      <div class="col-md-3">
-        <div class="dashboard-card border-accent-indigo">
-          <div class="kpi-title" style="color: #4f46e5;">Under Repair</div>
+      <div class="col">
+        <div class="kpi-card border-accent-amber">
+          <div class="kpi-title" style="color: #d97706;">Under Repair</div>
           <div class="kpi-value" id="kpi-repair">0</div>
+          <div class="kpi-sub" id="kpi-repair-pct">0.0% Servicing</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="kpi-card border-accent-slate">
+          <div class="kpi-title" style="color: #64748b;">Unassigned / N/A</div>
+          <div class="kpi-value" id="kpi-unassigned">0</div>
+          <div class="kpi-sub" id="kpi-unassigned-pct">0.0% Unassigned</div>
         </div>
       </div>
     </div>
@@ -266,7 +299,7 @@
       </div>
       <div class="col-md-4">
         <div class="dashboard-card">
-          <div class="chart-title">Work Base Distribution</div>
+          <div class="chart-title">Work Base Distribution (Top 6)</div>
           <div class="chart-container"><canvas id="chartWorkbase"></canvas></div>
         </div>
       </div>
@@ -307,7 +340,15 @@
       companyLogoUrl: "https://hajaru-hub.github.io/Test1/logo.png"
     };
 
-    const PALETTE = ["#6b469b", "#0284c7", "#0d9488", "#ea580c", "#4f46e5", "#059669", "#d97706", "#475569", "#2563eb"];
+    // Unified Brand Color Tokens
+    const BRAND_COLORS = {
+      purple: "#5b3a8b",
+      purpleSoft: "#7c5cad",
+      charcoal: "#1e293b",
+      emerald: "#10b981",
+      amber: "#f59e0b",
+      slate: "#94a3b8"
+    };
 
     let rawListItems = [];
     let currentFilteredItems = [];
@@ -317,26 +358,87 @@
     let chartWorkbaseInstance = null;
     let cachedLogoData = null;
 
+    // Custom Chart.js Plugin: Direct Data Labels at Bar Ends
+    const horizontalBarLabelsPlugin = {
+      id: "horizontalBarLabels",
+      afterDatasetsDraw(chart, args, pluginOptions) {
+        if (!pluginOptions || !pluginOptions.enabled) return;
+        const { ctx } = chart;
+        const dataset = chart.data.datasets[0];
+        const meta = chart.getDatasetMeta(0);
+        if (!dataset || !meta || !meta.data) return;
+
+        ctx.save();
+        ctx.font = pluginOptions.font || "600 11px 'Inter', 'Segoe UI', sans-serif";
+        ctx.fillStyle = pluginOptions.color || "#1e293b";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+
+        meta.data.forEach((bar, index) => {
+          const val = dataset.data[index];
+          const label = pluginOptions.formatter ? pluginOptions.formatter(val, index) : String(val);
+          ctx.fillText(label, bar.x + 6, bar.y);
+        });
+        ctx.restore();
+      }
+    };
+
+    // Custom Chart.js Plugin: Donut Center Callout
+    const donutCenterTextPlugin = {
+      id: "donutCenterText",
+      afterDraw(chart, args, pluginOptions) {
+        if (!pluginOptions || !pluginOptions.enabled) return;
+        const { ctx, chartArea } = chart;
+        if (!chartArea) return;
+
+        const centerX = (chartArea.left + chartArea.right) / 2;
+        const centerY = (chartArea.top + chartArea.bottom) / 2;
+
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        // Primary Big Number
+        ctx.font = pluginOptions.mainFont || "700 22px 'Inter', 'Segoe UI', sans-serif";
+        ctx.fillStyle = "#0f172a";
+        ctx.fillText(pluginOptions.mainText || "0", centerX, centerY - 11);
+
+        // Micro Uppercase Label
+        ctx.font = pluginOptions.subFont || "600 9px 'Inter', 'Segoe UI', sans-serif";
+        ctx.fillStyle = "#64748b";
+        ctx.fillText(pluginOptions.subText || "TOTAL ASSETS", centerX, centerY + 5);
+
+        // Utilization Rate Highlight
+        if (pluginOptions.accentText) {
+          ctx.font = pluginOptions.accentFont || "700 10px 'Inter', 'Segoe UI', sans-serif";
+          ctx.fillStyle = "#5b3a8b";
+          ctx.fillText(pluginOptions.accentText, centerX, centerY + 19);
+        }
+
+        ctx.restore();
+      }
+    };
+
     function createDefaultEmblemLogo() {
       const canvas = document.createElement("canvas");
       canvas.width = 240;
-      canvas.height = 140;
+      canvas.height = 110;
       const ctx = canvas.getContext("2d");
 
-      ctx.fillStyle = "#f5f0fb";
-      ctx.beginPath();
-      ctx.roundRect(10, 12, 220, 116, 18);
-      ctx.fill();
-
-      ctx.fillStyle = "#6b469b";
+      ctx.fillStyle = "#5b3a8b";
       ctx.font = "bold 54px 'Segoe UI', Arial, sans-serif";
-      ctx.textAlign = "center";
+      ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      ctx.fillText("RLIT", 120, 62);
+      ctx.fillText("RLIT", 6, 46);
+
+      ctx.fillStyle = "#f59e0b";
+      ctx.fillRect(6, 76, 44, 5);
+      ctx.fillStyle = "#5b3a8b";
+      ctx.fillRect(54, 76, 130, 5);
 
       ctx.fillStyle = "#475569";
-      ctx.font = "bold 16px 'Segoe UI', Arial, sans-serif";
-      ctx.fillText("IT INVENTORY", 120, 104);
+      ctx.font = "bold 14px 'Segoe UI', Arial, sans-serif";
+      ctx.fillText("RESERVOIR LINK", 6, 96);
 
       return {
         dataUrl: canvas.toDataURL("image/png"),
@@ -362,7 +464,7 @@
           try {
             const canvas = document.createElement("canvas");
             canvas.width = img.naturalWidth || 240;
-            canvas.height = img.naturalHeight || 140;
+            canvas.height = img.naturalHeight || 110;
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
             cachedLogoData = {
@@ -489,7 +591,6 @@
               isOver5Years: parsedDate !== null && parsedDate < fiveYearsAgo
             };
           })
-          // Automatically skips ghost/blank SharePoint rows
           .filter(item => !(item.Name === "N/A" && item.SerialNumber === "N/A" && item.Brand === "N/A"));
 
         detectDuplicateSerials(rawListItems);
@@ -607,6 +708,14 @@
       applyFilters();
     }
 
+    function normalizeStatusCategory(status) {
+      const s = String(status || "").trim().toLowerCase();
+      if (s === "in use") return "inuse";
+      if (s === "in stock" || s === "available") return "instock";
+      if (s === "repair") return "repair";
+      return "unassigned";
+    }
+
     function calculateKPIs(items) {
       const ignoredStaffValues = ["N/A", "NA", "-", "NONE", "SPARE", "IN STOCK", "STOCK", "UNKNOWN", "TBD", "0"];
       const uniqueStaffIds = new Set(
@@ -615,28 +724,52 @@
           .filter(id => id && !ignoredStaffValues.includes(id))
       );
 
+      let inUse = 0, inStock = 0, repair = 0, unassigned = 0;
+      items.forEach(item => {
+        const cat = normalizeStatusCategory(item.Status);
+        if (cat === "inuse") inUse++;
+        else if (cat === "instock") inStock++;
+        else if (cat === "repair") repair++;
+        else unassigned++;
+      });
+
+      const totalAssets = items.length;
+      const pct = (n) => totalAssets > 0 ? ((n / totalAssets) * 100).toFixed(1) : "0.0";
+
       return {
+        totalAssets,
         totalStaff: uniqueStaffIds.size,
-        inUse: items.filter(i => i.Status.toLowerCase() === "in use").length,
-        inStock: items.filter(i => ["in stock", "available"].includes(i.Status.toLowerCase())).length,
-        repair: items.filter(i => i.Status.toLowerCase() === "repair").length,
+        inUse,
+        inStock,
+        repair,
+        unassigned,
+        inUsePct: pct(inUse),
+        inStockPct: pct(inStock),
+        repairPct: pct(repair),
+        unassignedPct: pct(unassigned),
         expiredWarranties: items.filter(i => i.WarrantyState === "expired").length
       };
     }
 
     function updateKPIs(items) {
       const kpis = calculateKPIs(items);
-      document.getElementById("kpi-total").innerText   = kpis.totalStaff;
-      document.getElementById("kpi-inuse").innerText   = kpis.inUse;
-      document.getElementById("kpi-instock").innerText = kpis.inStock;
-      document.getElementById("kpi-repair").innerText  = kpis.repair;
+      document.getElementById("kpi-total-assets").innerText   = kpis.totalAssets;
+      document.getElementById("kpi-total-staff").innerText    = `${kpis.totalStaff} Unique Staff`;
+      document.getElementById("kpi-inuse").innerText          = kpis.inUse;
+      document.getElementById("kpi-inuse-pct").innerText      = `${kpis.inUsePct}% Utilization`;
+      document.getElementById("kpi-instock").innerText        = kpis.inStock;
+      document.getElementById("kpi-instock-pct").innerText    = `${kpis.inStockPct}% Available`;
+      document.getElementById("kpi-repair").innerText         = kpis.repair;
+      document.getElementById("kpi-repair-pct").innerText     = `${kpis.repairPct}% Servicing`;
+      document.getElementById("kpi-unassigned").innerText     = kpis.unassigned;
+      document.getElementById("kpi-unassigned-pct").innerText = `${kpis.unassignedPct}% Unassigned`;
     }
 
     function getBadgeClass(status) {
-      const s = status.toLowerCase();
-      if (s === "in use") return "badge-inuse";
-      if (s === "in stock" || s === "available") return "badge-instock";
-      if (s === "repair") return "badge-repair";
+      const cat = normalizeStatusCategory(status);
+      if (cat === "inuse") return "badge-inuse";
+      if (cat === "instock") return "badge-instock";
+      if (cat === "repair") return "badge-repair";
       return "badge-default";
     }
 
@@ -657,7 +790,7 @@
           <tr>
             <td><span class="badge-status ${getBadgeClass(item.Status)}">${item.Status}</span></td>
             <td>${item.Company}</td>
-            <td class="fw-bold">${item.Name}</td>
+            <td>${item.Name}</td>
             <td>${item.Brand}</td>
             <td>${item.Model}</td>
             <td>${serialCell}</td>
@@ -668,39 +801,354 @@
     }
 
     function countByProperty(items, prop) {
-      return items.reduce((acc, curr) => { const v = curr[prop] || "N/A"; acc[v] = (acc[v] || 0) + 1; return acc; }, {});
+      return items.reduce((acc, curr) => {
+        const v = curr[prop] || "N/A";
+        acc[v] = (acc[v] || 0) + 1;
+        return acc;
+      }, {});
+    }
+
+    // Build sorted data structures for charts (shared by Live Dashboard & PDF Export)
+    function buildChartDatasets(items) {
+      const kpis = calculateKPIs(items);
+
+      // 1. Status Split (Ordered & Brand-Matched)
+      const statusCounts = countByProperty(items, "Status");
+      const statusPriority = { inuse: 1, instock: 2, repair: 3, unassigned: 4 };
+      const sortedStatusEntries = Object.entries(statusCounts).sort((a, b) => {
+        const pa = statusPriority[normalizeStatusCategory(a[0])] || 9;
+        const pb = statusPriority[normalizeStatusCategory(b[0])] || 9;
+        return pa - pb || b[1] - a[1];
+      });
+
+      const statusLabels = sortedStatusEntries.map(([label]) => label);
+      const statusValues = sortedStatusEntries.map(([, val]) => val);
+      const statusColors = sortedStatusEntries.map(([label]) => {
+        const cat = normalizeStatusCategory(label);
+        if (cat === "inuse") return BRAND_COLORS.purple;
+        if (cat === "instock") return BRAND_COLORS.emerald;
+        if (cat === "repair") return BRAND_COLORS.amber;
+        return BRAND_COLORS.slate;
+      });
+
+      // 2. Company Breakdown (Sorted Descending)
+      const compCounts = countByProperty(items, "Company");
+      const sortedCompanies = Object.entries(compCounts).sort((a, b) => b[1] - a[1]);
+      const companyLabels = sortedCompanies.map(([k]) => k);
+      const companyValues = sortedCompanies.map(([, v]) => v);
+
+      // 3. Work Base Distribution (Sorted Descending, Top 6 + Others)
+      const wbCounts = countByProperty(items, "Workbase");
+      const sortedWorkbases = Object.entries(wbCounts).sort((a, b) => b[1] - a[1]);
+      let workbaseEntries = sortedWorkbases;
+      if (sortedWorkbases.length > 6) {
+        const top6 = sortedWorkbases.slice(0, 6);
+        const othersSum = sortedWorkbases.slice(6).reduce((sum, [, cnt]) => sum + cnt, 0);
+        workbaseEntries = [...top6, ["Others", othersSum]];
+      }
+      const workbaseLabels = workbaseEntries.map(([k]) => k);
+      const workbaseValues = workbaseEntries.map(([, v]) => v);
+
+      return {
+        kpis,
+        statusLabels,
+        statusValues,
+        statusColors,
+        companyLabels,
+        companyValues,
+        workbaseLabels,
+        workbaseValues
+      };
     }
 
     function renderCharts(items) {
-      const labelFont = { family: "'Segoe UI', sans-serif", size: 10, weight: "600" };
-      const numberFont = { family: "'Lora', Georgia, serif", size: 10, weight: "600" };
+      const data = buildChartDatasets(items);
+      const labelFont = { family: "'Inter', 'Segoe UI', sans-serif", size: 10.5, weight: "600" };
+      const tickFont  = { family: "'Inter', 'Segoe UI', sans-serif", size: 10, weight: "500" };
 
-      const statusCounts = countByProperty(items, "Status");
+      // 1. Status Split Donut with Center Callout
       const ctxStatus = document.getElementById("chartStatus").getContext("2d");
       if (chartStatusInstance) chartStatusInstance.destroy();
       chartStatusInstance = new Chart(ctxStatus, {
         type: "doughnut",
-        data: { labels: Object.keys(statusCounts), datasets: [{ data: Object.values(statusCounts), backgroundColor: ["#2563eb", "#16a34a", "#4f46e5", "#dc2626"], borderWidth: 2 }] },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { font: labelFont, color: "#0f172a", boxWidth: 12 } } } }
+        data: {
+          labels: data.statusLabels.map((lbl, idx) => `${lbl} (${data.statusValues[idx]})`),
+          datasets: [{
+            data: data.statusValues,
+            backgroundColor: data.statusColors,
+            borderColor: "#ffffff",
+            borderWidth: 2,
+            hoverOffset: 4
+          }]
+        },
+        plugins: [donutCenterTextPlugin],
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "68%",
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { font: labelFont, color: "#1e293b", boxWidth: 10, boxHeight: 10, padding: 10, usePointStyle: true, pointStyle: "circle" }
+            },
+            donutCenterText: {
+              enabled: true,
+              mainText: String(data.kpis.totalAssets),
+              subText: "TOTAL ASSETS",
+              accentText: `${data.kpis.inUsePct}% In Use`
+            }
+          }
+        }
       });
 
-      const compCounts = countByProperty(items, "Company");
+      // 2. Company Breakdown (Sorted Descending + Direct Data Labels)
       const ctxComp = document.getElementById("chartCompany").getContext("2d");
       if (chartCompanyInstance) chartCompanyInstance.destroy();
       chartCompanyInstance = new Chart(ctxComp, {
         type: "bar",
-        data: { labels: Object.keys(compCounts), datasets: [{ data: Object.values(compCounts), backgroundColor: "#6b469b", borderRadius: 4 }] },
-        options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { stepSize: 1, font: numberFont } }, y: { ticks: { font: labelFont } } } }
+        data: {
+          labels: data.companyLabels,
+          datasets: [{
+            data: data.companyValues,
+            backgroundColor: BRAND_COLORS.purple,
+            borderRadius: 4,
+            barPercentage: 0.72
+          }]
+        },
+        plugins: [horizontalBarLabelsPlugin],
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { right: 32 } },
+          plugins: {
+            legend: { display: false },
+            horizontalBarLabels: {
+              enabled: true,
+              font: "600 10.5px 'Inter', 'Segoe UI', sans-serif",
+              color: "#1e293b"
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: "#f1f5f9" },
+              ticks: { precision: 0, font: tickFont, color: "#64748b", maxRotation: 0 }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: labelFont, color: "#1e293b" }
+            }
+          }
+        }
       });
 
-      const wbCounts = countByProperty(items, "Workbase");
+      // 3. Work Base Distribution (Sorted Horizontal Bar: Top 6 + Others)
       const ctxWb = document.getElementById("chartWorkbase").getContext("2d");
       if (chartWorkbaseInstance) chartWorkbaseInstance.destroy();
       chartWorkbaseInstance = new Chart(ctxWb, {
-        type: "pie",
-        data: { labels: Object.keys(wbCounts), datasets: [{ data: Object.values(wbCounts), backgroundColor: PALETTE.slice(0, Object.keys(wbCounts).length), borderWidth: 2 }] },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { font: labelFont, color: "#0f172a", boxWidth: 12 } } } }
+        type: "bar",
+        data: {
+          labels: data.workbaseLabels,
+          datasets: [{
+            data: data.workbaseValues,
+            backgroundColor: data.workbaseLabels.map(lbl => lbl === "Others" ? "#94a3b8" : "#334155"),
+            borderRadius: 4,
+            barPercentage: 0.72
+          }]
+        },
+        plugins: [horizontalBarLabelsPlugin],
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { right: 56 } },
+          plugins: {
+            legend: { display: false },
+            horizontalBarLabels: {
+              enabled: true,
+              font: "600 10px 'Inter', 'Segoe UI', sans-serif",
+              color: "#1e293b",
+              formatter: (val) => {
+                const pct = data.kpis.totalAssets > 0 ? ((val / data.kpis.totalAssets) * 100).toFixed(1) : "0.0";
+                return `${val} (${pct}%)`;
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: "#f1f5f9" },
+              ticks: { precision: 0, font: tickFont, color: "#64748b", maxRotation: 0 }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: labelFont, color: "#1e293b" }
+            }
+          }
+        }
       });
+    }
+
+    // Generate high-DPI print-tailored chart images specifically for the PDF report
+    function generatePDFChartImages(items) {
+      const data = buildChartDatasets(items);
+      const W = 720;
+      const H = 390;
+
+      function renderOffscreen(chartCfg) {
+        const canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext("2d");
+        const instance = new Chart(ctx, chartCfg);
+        const url = canvas.toDataURL("image/png", 1.0);
+        instance.destroy();
+        return url;
+      }
+
+      const statusImg = renderOffscreen({
+        type: "doughnut",
+        data: {
+          labels: data.statusLabels.map((lbl, idx) => `${lbl} (${data.statusValues[idx]})`),
+          datasets: [{
+            data: data.statusValues,
+            backgroundColor: data.statusColors,
+            borderColor: "#ffffff",
+            borderWidth: 4
+          }]
+        },
+        plugins: [donutCenterTextPlugin],
+        options: {
+          responsive: false,
+          animation: false,
+          cutout: "67%",
+          layout: { padding: { top: 8, bottom: 8, left: 10, right: 16 } },
+          plugins: {
+            legend: {
+              position: "right",
+              labels: {
+                font: { family: "Helvetica, Arial, sans-serif", size: 22, weight: "bold" },
+                color: "#1e293b",
+                boxWidth: 18,
+                boxHeight: 18,
+                padding: 20,
+                usePointStyle: true,
+                pointStyle: "circle"
+              }
+            },
+            donutCenterText: {
+              enabled: true,
+              mainText: String(data.kpis.totalAssets),
+              mainFont: "bold 46px Helvetica, Arial, sans-serif",
+              subText: "TOTAL ASSETS",
+              subFont: "bold 17px Helvetica, Arial, sans-serif",
+              accentText: `${data.kpis.inUsePct}% In Use`,
+              accentFont: "bold 20px Helvetica, Arial, sans-serif"
+            }
+          }
+        }
+      });
+
+      const companyImg = renderOffscreen({
+        type: "bar",
+        data: {
+          labels: data.companyLabels,
+          datasets: [{
+            data: data.companyValues,
+            backgroundColor: BRAND_COLORS.purple,
+            borderRadius: 6,
+            barPercentage: 0.72
+          }]
+        },
+        plugins: [horizontalBarLabelsPlugin],
+        options: {
+          indexAxis: "y",
+          responsive: false,
+          animation: false,
+          layout: { padding: { top: 6, bottom: 6, left: 6, right: 64 } },
+          plugins: {
+            legend: { display: false },
+            horizontalBarLabels: {
+              enabled: true,
+              font: "bold 21px Helvetica, Arial, sans-serif",
+              color: "#0f172a"
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: "#e2e8f0" },
+              ticks: {
+                precision: 0,
+                maxRotation: 0,
+                font: { family: "Helvetica, Arial, sans-serif", size: 18 },
+                color: "#64748b"
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                font: { family: "Helvetica, Arial, sans-serif", size: 20, weight: "bold" },
+                color: "#1e293b"
+              }
+            }
+          }
+        }
+      });
+
+      const workbaseImg = renderOffscreen({
+        type: "bar",
+        data: {
+          labels: data.workbaseLabels,
+          datasets: [{
+            data: data.workbaseValues,
+            backgroundColor: data.workbaseLabels.map(lbl => lbl === "Others" ? "#94a3b8" : "#334155"),
+            borderRadius: 6,
+            barPercentage: 0.72
+          }]
+        },
+        plugins: [horizontalBarLabelsPlugin],
+        options: {
+          indexAxis: "y",
+          responsive: false,
+          animation: false,
+          layout: { padding: { top: 6, bottom: 6, left: 6, right: 118 } },
+          plugins: {
+            legend: { display: false },
+            horizontalBarLabels: {
+              enabled: true,
+              font: "bold 20px Helvetica, Arial, sans-serif",
+              color: "#0f172a",
+              formatter: (val) => {
+                const pct = data.kpis.totalAssets > 0 ? ((val / data.kpis.totalAssets) * 100).toFixed(1) : "0.0";
+                return `${val} (${pct}%)`;
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: "#e2e8f0" },
+              ticks: {
+                precision: 0,
+                maxRotation: 0,
+                font: { family: "Helvetica, Arial, sans-serif", size: 18 },
+                color: "#64748b"
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                font: { family: "Helvetica, Arial, sans-serif", size: 20, weight: "bold" },
+                color: "#1e293b"
+              }
+            }
+          }
+        }
+      });
+
+      return { statusImg, companyImg, workbaseImg, width: W, height: H };
     }
 
     function getActiveFiltersSummary() {
@@ -738,6 +1186,7 @@
       }
 
       const logoData = await resolveCompanyLogo();
+      const chartImages = generatePDFChartImages(currentFilteredItems);
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
       const pageWidth = doc.internal.pageSize.getWidth();
@@ -749,101 +1198,146 @@
         hour: "2-digit", minute: "2-digit"
       });
 
-      // 1. Branded Header Banner with Built-In Company Logo
-      doc.setFillColor(107, 70, 155); // #6b469b
+      // 1. Clean White Executive Header with Thin Purple + Flame Orange Bottom Accent Border
+      doc.setFillColor(255, 255, 255);
       doc.rect(0, 0, pageWidth, 27, "F");
 
       let titleStartX = margin;
 
       if (logoData && logoData.dataUrl) {
-        const boxX = margin;
-        const boxY = 4;
-        const boxW = 28;
-        const boxH = 19;
-
-        doc.setFillColor(255, 255, 255);
-        doc.roundedRect(boxX, boxY, boxW, boxH, 2.2, 2.2, "F");
-
-        const pad = 2;
-        const availW = boxW - pad * 2;
-        const availH = boxH - pad * 2;
-        const ratio = Math.min(availW / (logoData.width || 240), availH / (logoData.height || 140));
+        const maxLogoW = 34;
+        const maxLogoH = 14;
+        const ratio = Math.min(maxLogoW / (logoData.width || 240), maxLogoH / (logoData.height || 110));
         const imgW = (logoData.width || 240) * ratio;
-        const imgH = (logoData.height || 140) * ratio;
-        const imgX = boxX + (boxW - imgW) / 2;
-        const imgY = boxY + (boxH - imgH) / 2;
+        const imgH = (logoData.height || 110) * ratio;
+        const imgY = 10 + (maxLogoH - imgH) / 2;
 
-        doc.addImage(logoData.dataUrl, "PNG", imgX, imgY, imgW, imgH);
-        titleStartX = boxX + boxW + 6;
+        doc.addImage(logoData.dataUrl, "PNG", margin, imgY, imgW, imgH);
+        titleStartX = margin + imgW + 6;
       }
 
-      doc.setTextColor(255, 255, 255);
+      doc.setTextColor(15, 23, 42);
       doc.setFont("helvetica", "bold");
-      doc.setFontSize(15.5);
-      doc.text("RLIT STAFF IT INVENTORY REPORT", titleStartX, 12.5);
+      doc.setFontSize(14.5);
+      doc.text("RLIT STAFF IT INVENTORY REPORT", titleStartX, 15.8);
 
       doc.setFont("helvetica", "normal");
-      doc.setFontSize(8.8);
-      doc.setTextColor(233, 224, 247);
-      doc.text("Executive Asset Summary & Audit Listing", titleStartX, 19.5);
-
-      doc.setTextColor(255, 255, 255);
       doc.setFontSize(8.5);
-      doc.text(`Generated: ${generatedAt}`, pageWidth - margin, 12.5, { align: "right" });
-      doc.text(`Total Assets in Report: ${currentFilteredItems.length}`, pageWidth - margin, 19.5, { align: "right" });
+      doc.setTextColor(71, 85, 105);
+      doc.text("Executive Asset Summary & Audit Listing  |  Reservoir Link Energy Bhd", titleStartX, 21.5);
 
-      let cursorY = 32;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.2);
+      doc.setTextColor(71, 85, 105);
+      doc.text(`Generated: ${generatedAt}`, pageWidth - margin, 15.8, { align: "right" });
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8.5);
+      doc.setTextColor(15, 23, 42);
+      doc.text(`Total Assets in Report: ${currentFilteredItems.length}`, pageWidth - margin, 21.5, { align: "right" });
+
+      // Dual-tone bottom accent border (Flame Amber + Corporate Deep Purple)
+      const amberWidth = 48;
+      doc.setFillColor(245, 158, 11); // #F59E0B
+      doc.rect(margin, 26.2, amberWidth, 0.9, "F");
+      doc.setFillColor(91, 58, 139);  // #5B3A8B
+      doc.rect(margin + amberWidth, 26.2, contentWidth - amberWidth, 0.9, "F");
+
+      let cursorY = 30.5;
 
       // 2. Active Filter Summary Strip
-      doc.setFillColor(248, 249, 252);
+      doc.setFillColor(248, 250, 252);
       doc.setDrawColor(226, 232, 240);
-      doc.roundedRect(margin, cursorY, contentWidth, 9, 2, 2, "FD");
+      doc.roundedRect(margin, cursorY, contentWidth, 8, 1.8, 1.8, "FD");
       doc.setFont("helvetica", "bold");
-      doc.setFontSize(7.5);
-      doc.setTextColor(107, 70, 155);
-      doc.text("SCOPE:", margin + 3, cursorY + 5.7);
+      doc.setFontSize(7.2);
+      doc.setTextColor(91, 58, 139);
+      doc.text("SCOPE:", margin + 3, cursorY + 5.1);
 
       doc.setFont("helvetica", "normal");
       doc.setTextColor(51, 65, 85);
       const filterText = doc.splitTextToSize(getActiveFiltersSummary(), contentWidth - 22)[0];
-      doc.text(filterText, margin + 17, cursorY + 5.7);
+      doc.text(filterText, margin + 16.5, cursorY + 5.1);
 
-      cursorY += 13;
+      cursorY += 11.5;
 
-      // 3. KPI Summary Cards
+      // 3. Reconciled 5 KPI Cards (Clipped Rounded Left Accent Borders)
       const kpis = calculateKPIs(currentFilteredItems);
       const kpiCards = [
-        { label: "TOTAL STAFF", value: String(kpis.totalStaff), accent: [107, 70, 155] },
-        { label: "IN USE", value: String(kpis.inUse), accent: [37, 99, 235] },
-        { label: "IN STOCK / AVAILABLE", value: String(kpis.inStock), accent: [22, 163, 74] },
-        { label: "UNDER REPAIR", value: String(kpis.repair), accent: [79, 70, 229] }
+        {
+          label: "TOTAL ASSETS",
+          value: String(kpis.totalAssets),
+          sub: `${kpis.totalStaff} Unique Staff`,
+          accent: [30, 41, 59]     // #1E293B Charcoal
+        },
+        {
+          label: "IN USE",
+          value: String(kpis.inUse),
+          sub: `${kpis.inUsePct}% Utilization`,
+          accent: [91, 58, 139]    // #5B3A8B Corporate Purple
+        },
+        {
+          label: "IN STOCK",
+          value: String(kpis.inStock),
+          sub: `${kpis.inStockPct}% Available`,
+          accent: [16, 185, 129]   // #10B981 Muted Emerald Green
+        },
+        {
+          label: "UNDER REPAIR",
+          value: String(kpis.repair),
+          sub: `${kpis.repairPct}% Servicing`,
+          accent: [245, 158, 11]   // #F59E0B Warm Amber/Orange
+        },
+        {
+          label: "UNASSIGNED / N/A",
+          value: String(kpis.unassigned),
+          sub: `${kpis.unassignedPct}% Unassigned`,
+          accent: [148, 163, 184]  // #94A3B8 Neutral Slate Gray
+        }
       ];
 
-      const cardGap = 4;
-      const cardWidth = (contentWidth - cardGap * 3) / 4;
-      const cardHeight = 19;
+      const cardGap = 3.5;
+      const cardWidth = (contentWidth - cardGap * 4) / 5;
+      const cardHeight = 20.5;
 
       kpiCards.forEach((card, idx) => {
         const x = margin + idx * (cardWidth + cardGap);
+
+        // White card background
         doc.setFillColor(255, 255, 255);
-        doc.setDrawColor(226, 232, 240);
-        doc.roundedRect(x, cursorY, cardWidth, cardHeight, 2, 2, "FD");
+        doc.roundedRect(x, cursorY, cardWidth, cardHeight, 2, 2, "F");
 
+        // Clipped left accent bar so corners match rounded card cleanly
+        doc.saveGraphicsState();
+        doc.roundedRect(x, cursorY, cardWidth, cardHeight, 2, 2, null);
+        doc.clip();
         doc.setFillColor(...card.accent);
-        doc.rect(x, cursorY, 1.8, cardHeight, "F");
+        doc.rect(x, cursorY, 2.0, cardHeight, "F");
+        doc.restoreGraphicsState();
 
+        // Crisp outer border
+        doc.setDrawColor(226, 232, 240);
+        doc.setLineWidth(0.25);
+        doc.roundedRect(x, cursorY, cardWidth, cardHeight, 2, 2, "S");
+
+        // Card Text
         doc.setFont("helvetica", "bold");
-        doc.setFontSize(7.2);
+        doc.setFontSize(6.8);
         doc.setTextColor(...card.accent);
-        doc.text(card.label, x + 5, cursorY + 6.5);
+        doc.text(card.label, x + 5, cursorY + 5.5);
 
         doc.setFont("helvetica", "bold");
-        doc.setFontSize(15);
+        doc.setFontSize(14);
         doc.setTextColor(15, 23, 42);
-        doc.text(card.value, x + 5, cursorY + 15);
+        doc.text(card.value, x + 5, cursorY + 13);
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(6.7);
+        doc.setTextColor(100, 116, 139);
+        doc.text(card.sub, x + 5, cursorY + 17.8);
       });
 
-      cursorY += cardHeight + 5;
+      cursorY += cardHeight + 4.5;
 
       // 4. Duplicate Serial Alert Callout (if any exist in current view)
       const filteredDups = [...new Set(
@@ -854,63 +1348,67 @@
 
       if (filteredDups.length > 0) {
         doc.setFillColor(254, 242, 242);
-        doc.setDrawColor(252, 165, 165);
-        doc.roundedRect(margin, cursorY, contentWidth, 9, 2, 2, "FD");
+        doc.roundedRect(margin, cursorY, contentWidth, 8.5, 1.8, 1.8, "F");
+
+        doc.saveGraphicsState();
+        doc.roundedRect(margin, cursorY, contentWidth, 8.5, 1.8, 1.8, null);
+        doc.clip();
         doc.setFillColor(220, 38, 38);
-        doc.rect(margin, cursorY, 1.8, 9, "F");
+        doc.rect(margin, cursorY, 2.0, 8.5, "F");
+        doc.restoreGraphicsState();
+
+        doc.setDrawColor(252, 165, 165);
+        doc.roundedRect(margin, cursorY, contentWidth, 8.5, 1.8, 1.8, "S");
 
         doc.setFont("helvetica", "bold");
-        doc.setFontSize(7.5);
+        doc.setFontSize(7.2);
         doc.setTextColor(153, 27, 27);
         const dupMsg = doc.splitTextToSize(`DUPLICATE SERIAL NUMBER ALERT: ${filteredDups.join(", ")}`, contentWidth - 8)[0];
-        doc.text(dupMsg, margin + 4.5, cursorY + 5.7);
-        cursorY += 13;
+        doc.text(dupMsg, margin + 5, cursorY + 5.4);
+        cursorY += 12;
       }
 
-      // 5. Embedded Visual Charts (3-column strip)
+      // 5. Embedded Executive Charts (3-column strip)
       const chartConfigs = [
-        { id: "chartStatus", title: "STATUS SPLIT" },
-        { id: "chartCompany", title: "COMPANY BREAKDOWN" },
-        { id: "chartWorkbase", title: "WORK BASE DISTRIBUTION" }
+        { img: chartImages.statusImg, title: "STATUS SPLIT" },
+        { img: chartImages.companyImg, title: "COMPANY BREAKDOWN (SORTED)" },
+        { img: chartImages.workbaseImg, title: "WORK BASE DISTRIBUTION (TOP 6)" }
       ];
 
       const chartGap = 4;
       const chartBoxW = (contentWidth - chartGap * 2) / 3;
-      const chartBoxH = 52;
+      const chartBoxH = 54;
 
       chartConfigs.forEach((cfg, idx) => {
         const x = margin + idx * (chartBoxW + chartGap);
         doc.setFillColor(255, 255, 255);
         doc.setDrawColor(226, 232, 240);
+        doc.setLineWidth(0.25);
         doc.roundedRect(x, cursorY, chartBoxW, chartBoxH, 2, 2, "FD");
 
         doc.setFont("helvetica", "bold");
-        doc.setFontSize(7.5);
-        doc.setTextColor(71, 85, 105);
-        doc.text(cfg.title, x + 4, cursorY + 6);
+        doc.setFontSize(7.2);
+        doc.setTextColor(30, 41, 59);
+        doc.text(cfg.title, x + 4.5, cursorY + 5.8);
 
-        const canvas = document.getElementById(cfg.id);
-        if (canvas && canvas.width > 0 && canvas.height > 0) {
-          const imgData = canvas.toDataURL("image/png", 1.0);
-          const maxImgW = chartBoxW - 8;
-          const maxImgH = chartBoxH - 11;
-          const ratio = Math.min(maxImgW / canvas.width, maxImgH / canvas.height);
-          const drawW = canvas.width * ratio;
-          const drawH = canvas.height * ratio;
-          const drawX = x + (chartBoxW - drawW) / 2;
-          const drawY = cursorY + 8.5 + (maxImgH - drawH) / 2;
-          doc.addImage(imgData, "PNG", drawX, drawY, drawW, drawH);
-        }
+        const maxImgW = chartBoxW - 6;
+        const maxImgH = chartBoxH - 9.5;
+        const ratio = Math.min(maxImgW / chartImages.width, maxImgH / chartImages.height);
+        const drawW = chartImages.width * ratio;
+        const drawH = chartImages.height * ratio;
+        const drawX = x + (chartBoxW - drawW) / 2;
+        const drawY = cursorY + 7.5 + (maxImgH - drawH) / 2;
+        doc.addImage(cfg.img, "PNG", drawX, drawY, drawW, drawH);
       });
 
-      cursorY += chartBoxH + 6;
+      cursorY += chartBoxH + 5.5;
 
-      // 6. Detailed Inventory Table (Executive Slate Grey Theme, Regular-Weight Names)
+      // 6. Scannable Detailed Inventory Table (Softened Header, Horizontal Dividers Only, Status Pills, Regular Names)
       doc.setFont("helvetica", "bold");
-      doc.setFontSize(9);
+      doc.setFontSize(8.8);
       doc.setTextColor(15, 23, 42);
       doc.text("DETAILED ASSET INVENTORY", margin, cursorY);
-      cursorY += 3;
+      cursorY += 2.8;
 
       const tableRows = currentFilteredItems.map((item, index) => [
         index + 1,
@@ -932,30 +1430,34 @@
         margin: { left: margin, right: margin, bottom: 16 },
         head: [["#", "Status", "Company", "Staff ID", "Name", "Category", "Brand", "Model", "Serial Number", "Work Base", "Purchased", "Warranty Exp."]],
         body: tableRows,
-        theme: "grid",
+        theme: "plain",
         styles: {
           font: "helvetica",
           fontStyle: "normal",
           fontSize: 7.1,
-          cellPadding: 2.2,
+          cellPadding: { top: 2.5, right: 2.2, bottom: 2.5, left: 2.2 },
           textColor: [30, 41, 59],
-          lineColor: [203, 213, 225],
-          lineWidth: 0.2,
+          lineColor: [226, 232, 240],
+          lineWidth: { top: 0, right: 0, bottom: 0.2, left: 0 },
           valign: "middle"
         },
         headStyles: {
-          fillColor: [71, 85, 105], // Executive Slate Grey (#475569)
+          fillColor: [59, 46, 88], // Softened deep slate-purple (#3B2E58)
           textColor: [255, 255, 255],
           fontStyle: "bold",
-          fontSize: 7.1
+          fontSize: 7.0,
+          cellPadding: { top: 2.8, right: 2.2, bottom: 2.8, left: 2.2 },
+          lineColor: [91, 58, 139],
+          lineWidth: { top: 0, right: 0, bottom: 0.5, left: 0 }
         },
         alternateRowStyles: {
-          fillColor: [248, 250, 252]
+          fillColor: [248, 250, 252] // #F8FAFC
         },
         columnStyles: {
-          0: { halign: "center", cellWidth: 8 },
-          1: { fontStyle: "bold", cellWidth: 20 },
+          0: { halign: "center", cellWidth: 8, textColor: [100, 116, 139] },
+          1: { halign: "center", cellWidth: 22 },
           3: { cellWidth: 18 },
+          4: { fontStyle: "normal" }, // Regular weight names
           10: { halign: "center", cellWidth: 19 },
           11: { halign: "center", cellWidth: 20 }
         },
@@ -963,13 +1465,12 @@
           if (data.section === "body") {
             const rowItem = currentFilteredItems[data.row.index];
 
-            // Color-code Status column
+            // Capture status text and suppress plain text so we can draw a rounded pill badge
             if (data.column.index === 1) {
-              const s = String(data.cell.raw || "").toLowerCase();
-              if (s === "in use") data.cell.styles.textColor = [30, 64, 175];
-              else if (s === "in stock" || s === "available") data.cell.styles.textColor = [22, 101, 52];
-              else if (s === "repair") data.cell.styles.textColor = [55, 48, 163];
+              data.cell.rawStatus = String(data.cell.raw || "N/A");
+              data.cell.text = [];
             }
+
             // Highlight duplicate serial numbers in red
             if (data.column.index === 8) {
               const sn = String(data.cell.raw || "").trim().toUpperCase();
@@ -978,6 +1479,7 @@
                 data.cell.styles.fontStyle = "bold";
               }
             }
+
             // Highlight expired or expiring-soon warranty dates
             if (data.column.index === 11 && rowItem) {
               if (rowItem.WarrantyState === "expired") {
@@ -989,21 +1491,58 @@
               }
             }
           }
+        },
+        didDrawCell: function (data) {
+          if (data.section === "body" && data.column.index === 1 && data.cell.rawStatus) {
+            const statusText = data.cell.rawStatus;
+            const cat = normalizeStatusCategory(statusText);
+
+            let bg = [241, 245, 249]; // #F1F5F9 Slate
+            let fg = [71, 85, 105];   // #475569
+            if (cat === "inuse") {
+              bg = [243, 238, 250];   // #F3EEFA Soft Corporate Purple
+              fg = [91, 58, 139];     // #5B3A8B
+            } else if (cat === "instock") {
+              bg = [209, 250, 229];   // #D1FAE5 Soft Emerald Green
+              fg = [6, 95, 70];       // #065F46
+            } else if (cat === "repair") {
+              bg = [254, 243, 199];   // #FEF3C7 Soft Warm Amber
+              fg = [146, 64, 14];     // #92400E
+            }
+
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(6.2);
+            const textW = doc.getTextWidth(statusText);
+            const pillW = Math.min(data.cell.width - 2.4, Math.max(textW + 4.4, 12));
+            const pillH = 4.0;
+            const pillX = data.cell.x + (data.cell.width - pillW) / 2;
+            const pillY = data.cell.y + (data.cell.height - pillH) / 2;
+
+            doc.setFillColor(...bg);
+            doc.roundedRect(pillX, pillY, pillW, pillH, 1.8, 1.8, "F");
+
+            doc.setTextColor(...fg);
+            doc.text(statusText, data.cell.x + data.cell.width / 2, pillY + 2.8, { align: "center" });
+          }
         }
       });
 
-      // 7. Page Footers on Every Page
+      // 7. Clean Audit Footer on Every Page
       const totalPages = doc.internal.getNumberOfPages();
       for (let i = 1; i <= totalPages; i++) {
         doc.setPage(i);
         doc.setDrawColor(226, 232, 240);
-        doc.line(margin, pageHeight - 11, pageWidth - margin, pageHeight - 11);
+        doc.setLineWidth(0.25);
+        doc.line(margin, pageHeight - 11.5, pageWidth - margin, pageHeight - 11.5);
 
         doc.setFont("helvetica", "normal");
-        doc.setFontSize(7.5);
+        doc.setFontSize(7.4);
         doc.setTextColor(100, 116, 139);
-        doc.text("Confidential — RLIT IT Asset Management", margin, pageHeight - 6.5);
-        doc.text(`Page ${i} of ${totalPages}`, pageWidth - margin, pageHeight - 6.5, { align: "right" });
+        doc.text("Confidential — Internal IT Audit Use Only | Reservoir Link Energy Bhd", margin, pageHeight - 6.8);
+
+        doc.setFont("helvetica", "bold");
+        doc.setTextColor(71, 85, 105);
+        doc.text(`Page ${i} of ${totalPages}`, pageWidth - margin, pageHeight - 6.8, { align: "right" });
       }
 
       doc.save(getReportFilename("pdf"));
@@ -1029,34 +1568,39 @@
 
       // Sheet 1: Executive Summary
       const statusCounts = countByProperty(currentFilteredItems, "Status");
-      const companyCounts = countByProperty(currentFilteredItems, "Company");
-      const workbaseCounts = countByProperty(currentFilteredItems, "Workbase");
+      const companyCounts = Object.fromEntries(
+        Object.entries(countByProperty(currentFilteredItems, "Company")).sort((a, b) => b[1] - a[1])
+      );
+      const workbaseCounts = Object.fromEntries(
+        Object.entries(countByProperty(currentFilteredItems, "Workbase")).sort((a, b) => b[1] - a[1])
+      );
 
       const summaryRows = [
-        ["RLIT STAFF IT INVENTORY REPORT"],
+        ["RLIT STAFF IT INVENTORY REPORT — RESERVOIR LINK ENERGY BHD"],
         ["Generated On", generatedAt],
         ["Filter Scope", getActiveFiltersSummary()],
         [],
         ["EXECUTIVE KPI SUMMARY", "COUNT"],
+        ["Total Assets", kpis.totalAssets],
         ["Total Unique Staff", kpis.totalStaff],
         ["Assets In Use", kpis.inUse],
         ["Assets In Stock / Available", kpis.inStock],
         ["Assets Under Repair", kpis.repair],
+        ["Assets Unassigned / N/A", kpis.unassigned],
         ["Expired Warranties", kpis.expiredWarranties],
-        ["Total Filtered Assets", currentFilteredItems.length],
         [],
         ["BREAKDOWN BY STATUS", "ASSETS"],
         ...Object.entries(statusCounts),
         [],
-        ["BREAKDOWN BY COMPANY", "ASSETS"],
+        ["BREAKDOWN BY COMPANY (SORTED)", "ASSETS"],
         ...Object.entries(companyCounts),
         [],
-        ["BREAKDOWN BY WORK BASE", "ASSETS"],
+        ["BREAKDOWN BY WORK BASE (SORTED)", "ASSETS"],
         ...Object.entries(workbaseCounts)
       ];
 
       const wsSummary = XLSX.utils.aoa_to_sheet(summaryRows);
-      wsSummary["!cols"] = [{ wch: 34 }, { wch: 48 }];
+      wsSummary["!cols"] = [{ wch: 36 }, { wch: 48 }];
       XLSX.utils.book_append_sheet(wb, wsSummary, "Executive Summary");
 
       // Sheet 2: Detailed Asset Inventory (includes Warranty Expiry)
@@ -1120,7 +1664,7 @@
     }
 
     window.onload = () => {
-      resolveCompanyLogo(); // Preload built-in logo
+      resolveCompanyLogo();
       loadData();
       setInterval(loadData, CONFIG.pollIntervalSeconds * 1000);
     };
