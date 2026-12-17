@@ -7,7 +7,7 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -18,12 +18,7 @@
 
   <style>
     :root {
-      --brand-purple: #5b3a8b;
-      --brand-purple-dark: #432968;
-      --brand-amber: #f59e0b;
-      --brand-emerald: #10b981;
-      --brand-slate: #94a3b8;
-      --brand-charcoal: #1e293b;
+      --sp-purple: #6b469b;
       --text-main: #0f172a;
       --text-muted: #475569;
     }
@@ -31,9 +26,7 @@
     body {
       background: #ffffff;
       min-height: 100vh;
-      font-family: 'Inter', 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
-      font-variant-numeric: tabular-nums;
-      font-feature-settings: "tnum" 1, "cv05" 1;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
       color: var(--text-main);
       padding: 20px;
       margin: 0;
@@ -41,134 +34,96 @@
     }
 
     .dashboard-card {
-      background: rgba(248, 250, 252, 0.85);
-      border-radius: 14px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 20px 0 rgba(15, 23, 42, 0.04);
-      padding: 18px 20px;
+      background: rgba(248, 249, 252, 0.75);
+      border-radius: 16px;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 8px 30px 0 rgba(107, 70, 155, 0.06);
+      padding: 20px;
       height: 100%;
-      overflow: hidden;
     }
 
     .filter-group { flex: 1; min-width: 120px; }
-    .filter-label { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 6px; }
-    .form-select, .form-control { background: #fff; border-radius: 10px; border: 1px solid rgba(91, 58, 139, 0.2); padding: 7px 12px; font-size: 0.85rem; font-weight: 500; color: var(--text-main); }
+    .filter-label { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; }
+    .form-select, .form-control { background: #fff; border-radius: 10px; border: 1px solid rgba(107, 70, 155, 0.18); padding: 7px 12px; font-size: 0.88rem; font-weight: 600; }
     
     .btn-reset {
       background: #ffffff;
-      color: var(--brand-purple);
+      color: #6b469b;
       font-weight: 600;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       border-radius: 10px;
       padding: 8px 16px;
-      border: 1px solid rgba(91, 58, 139, 0.35);
-      transition: all 0.18s ease;
+      border: 1px solid rgba(107, 70, 155, 0.35);
     }
 
     .btn-reset:hover {
       background: #f5f0fb;
-      color: var(--brand-purple-dark);
-      border-color: var(--brand-purple);
+      color: #4a2e71;
+      border-color: #6b469b;
     }
 
     .btn-export {
-      background: linear-gradient(135deg, #5b3a8b 0%, #432968 100%);
+      background: linear-gradient(135deg, #6b469b 0%, #4a2e71 100%);
       color: #fff;
       font-weight: 600;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       border-radius: 10px;
-      padding: 9px 18px;
+      padding: 9px 20px;
       border: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 4px 12px rgba(91, 58, 139, 0.2);
-      transition: all 0.18s ease;
     }
 
-    .btn-export:hover, .btn-export:focus, .btn-export.show {
-      background: linear-gradient(135deg, #4c2f75 0%, #352054 100%);
+    .btn-export:hover {
+      background: linear-gradient(135deg, #593983 0%, #3d255e 100%);
       color: #fff;
     }
 
-    .export-menu {
-      border-radius: 12px;
-      border: 1px solid rgba(91, 58, 139, 0.16);
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
-      padding: 6px;
-      min-width: 245px;
-    }
-
-    .export-menu .dropdown-item {
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-main);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .export-menu .dropdown-item small {
-      font-weight: 400;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    .export-menu .dropdown-item:hover {
-      background: #f5f0fb;
-      color: var(--brand-purple-dark);
-    }
-
-    /* Clean KPI Cards with Clipped Accent Stripe */
-    .kpi-card {
-      background: #ffffff;
-      border-radius: 14px;
+    .export-option-btn {
+      width: 100%;
+      background: #f8fafc;
       border: 1px solid #e2e8f0;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-      padding: 18px 20px 18px 22px;
-      height: 100%;
-      overflow: hidden;
-      position: relative;
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: left;
+      transition: all 0.15s ease;
     }
 
-    .kpi-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: 5px;
+    .export-option-btn:hover {
+      background: #f5f0fb;
+      border-color: #6b469b;
     }
 
-    .accent-charcoal::before { background-color: #1e293b; }
-    .accent-purple::before   { background-color: #5b3a8b; }
-    .accent-emerald::before  { background-color: #10b981; }
-    .accent-amber::before    { background-color: #f59e0b; }
+    .export-option-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
 
-    .kpi-title { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi-value { font-size: 1.85rem; font-weight: 700; margin-top: 6px; line-height: 1.15; color: var(--text-main); }
+    .export-option-desc {
+      font-size: 0.76rem;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .kpi-title { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
+    .kpi-value { font-family: 'Lora', Georgia, serif; font-size: 1.75rem; font-weight: 700; margin-top: 6px; }
+
+    .border-accent-purple { border-left: 5px solid #6b469b !important; }
+    .border-accent-blue   { border-left: 5px solid #2563eb !important; }
+    .border-accent-green  { border-left: 5px solid #16a34a !important; }
+    .border-accent-indigo { border-left: 5px solid #4f46e5 !important; }
 
     /* Duplicate Serial Alert (Hidden automatically when no duplicates exist) */
     .duplicate-banner {
       background: #fef2f2;
       border: 1px solid #fecaca;
+      border-left: 5px solid #dc2626;
       border-radius: 12px;
-      padding: 10px 16px 10px 19px;
+      padding: 10px 16px;
       font-size: 0.82rem;
       color: #991b1b;
-      position: relative;
-      overflow: hidden;
-    }
-    .duplicate-banner::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: 5px;
-      background-color: #dc2626;
     }
     .dup-chip {
       display: inline-block;
@@ -178,25 +133,24 @@
       border-radius: 8px;
       padding: 2px 8px;
       font-weight: 700;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       margin: 2px 4px 2px 0;
       cursor: pointer;
     }
     .dup-chip:hover { background: #fecaca; }
 
-    .chart-title { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--brand-charcoal); margin-bottom: 12px; }
-    .chart-container { position: relative; width: 100%; height: 215px; }
+    .chart-title { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; margin-bottom: 14px; }
+    .chart-container { position: relative; width: 100%; height: 210px; }
 
-    .badge-status { font-weight: 600; padding: 4px 11px; border-radius: 999px; font-size: 0.73rem; display: inline-block; }
-    .badge-inuse   { background-color: #f3eefa; color: #5b3a8b; }
-    .badge-instock { background-color: #d1fae5; color: #065f46; }
-    .badge-repair  { background-color: #fef3c7; color: #92400e; }
+    .badge-status { font-weight: 600; padding: 5px 12px; border-radius: 12px; font-size: 0.75rem; }
+    .badge-inuse { background-color: #dbeafe; color: #1e40af; }
+    .badge-instock { background-color: #dcfce7; color: #166534; }
+    .badge-repair { background-color: #e0e7ff; color: #3730a3; }
     .badge-default { background-color: #f1f5f9; color: #475569; }
 
     .table-responsive { max-height: 320px; overflow-y: auto; overflow-x: auto; }
-    .custom-table { font-size: 0.84rem; margin-bottom: 0; min-width: 750px; }
-    .custom-table th { background: #f1f5f9; position: sticky; top: 0; z-index: 2; font-weight: 600; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.03em; color: var(--text-muted); border-bottom: 1px solid #cbd5e1; }
-    .custom-table td { border-bottom: 1px solid #e2e8f0; color: #1e293b; }
+    .custom-table { font-size: 0.85rem; margin-bottom: 0; min-width: 750px; }
+    .custom-table th { background: #f1f5f9; position: sticky; top: 0; z-index: 2; font-weight: 600; text-transform: uppercase; font-size: 0.72rem; color: var(--text-muted); }
   </style>
 </head>
 <body>
@@ -222,39 +176,22 @@
           <select id="filter-category" class="form-select" onchange="applyFilters()"><option value="All">All</option></select>
         </div>
         <div class="filter-group">
-          <div class="filter-label">Age / Warranty</div>
+          <div class="filter-label">Asset Age</div>
           <select id="filter-age" class="form-select" onchange="applyFilters()">
             <option value="All">All</option>
             <option value="Over5">Over 5 Years</option>
             <option value="Under5">Under 5 Years</option>
-            <option value="WarrantyExpired">Warranty Expired</option>
           </select>
         </div>
         <div class="ms-auto d-flex align-items-center gap-2">
           <button class="btn btn-reset text-uppercase" onclick="resetFilters()">Reset Filters</button>
-          <div class="dropdown">
-            <button class="btn btn-export dropdown-toggle text-uppercase" type="button" id="btn-export-report" data-bs-toggle="dropdown" aria-expanded="false">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-                <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
-                <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
-              </svg>
-              Export Report
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end export-menu" aria-labelledby="btn-export-report">
-              <li>
-                <button class="dropdown-item" type="button" onclick="exportPDFReport()">
-                  <span>Export as PDF (.pdf)</span>
-                  <small>Executive report with logo, charts &amp; table</small>
-                </button>
-              </li>
-              <li>
-                <button class="dropdown-item" type="button" onclick="exportExcelReport()">
-                  <span>Export as Excel (.xlsx)</span>
-                  <small>Multi-sheet workbook (Summary &amp; Assets)</small>
-                </button>
-              </li>
-            </ul>
-          </div>
+          <button class="btn btn-export text-uppercase" type="button" onclick="openExportModal()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+              <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+            </svg>
+            Export Report
+          </button>
         </div>
       </div>
     </div>
@@ -262,29 +199,29 @@
     <!-- Duplicate Serial Alert (Hidden automatically if no duplicates exist) -->
     <div id="duplicate-alert" class="duplicate-banner mb-3 d-none"></div>
 
-    <!-- Dashboard KPI Cards (4 Cards: Total Staff = Unique Staff Only) -->
+    <!-- KPI Cards -->
     <div class="row g-3 mb-3">
       <div class="col-md-3">
-        <div class="kpi-card accent-charcoal">
-          <div class="kpi-title" style="color: #1e293b;">Total Staff</div>
+        <div class="dashboard-card border-accent-purple">
+          <div class="kpi-title" style="color: #6b469b;">Total Staff</div>
           <div class="kpi-value" id="kpi-total">0</div>
         </div>
       </div>
       <div class="col-md-3">
-        <div class="kpi-card accent-purple">
-          <div class="kpi-title" style="color: #5b3a8b;">In Use</div>
+        <div class="dashboard-card border-accent-blue">
+          <div class="kpi-title" style="color: #2563eb;">In Use</div>
           <div class="kpi-value" id="kpi-inuse">0</div>
         </div>
       </div>
       <div class="col-md-3">
-        <div class="kpi-card accent-emerald">
-          <div class="kpi-title" style="color: #059669;">In Stock / Available</div>
+        <div class="dashboard-card border-accent-green">
+          <div class="kpi-title" style="color: #16a34a;">In Stock / Available</div>
           <div class="kpi-value" id="kpi-instock">0</div>
         </div>
       </div>
       <div class="col-md-3">
-        <div class="kpi-card accent-amber">
-          <div class="kpi-title" style="color: #d97706;">Under Repair</div>
+        <div class="dashboard-card border-accent-indigo">
+          <div class="kpi-title" style="color: #4f46e5;">Under Repair</div>
           <div class="kpi-value" id="kpi-repair">0</div>
         </div>
       </div>
@@ -306,7 +243,7 @@
       </div>
       <div class="col-md-4">
         <div class="dashboard-card">
-          <div class="chart-title">Work Base Distribution (Top 6)</div>
+          <div class="chart-title">Work Base Distribution</div>
           <div class="chart-container"><canvas id="chartWorkbase"></canvas></div>
         </div>
       </div>
@@ -341,16 +278,40 @@
     </div>
   </div>
 
+  <!-- Export Format Pop-Out Modal -->
+  <div class="modal fade" id="exportModal" tabindex="-1" aria-labelledby="exportModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm" style="max-width: 360px;">
+      <div class="modal-content" style="border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);">
+        <div class="modal-header border-0 pb-1">
+          <h6 class="modal-title fw-bold" id="exportModalLabel">Export Report</h6>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body pt-2 d-flex flex-column gap-2">
+          <div class="text-muted mb-1" style="font-size: 0.8rem;">Choose your report format:</div>
+          <button type="button" class="export-option-btn" onclick="selectExportFormat('pdf')">
+            <div class="export-option-title">PDF Report (.pdf)</div>
+            <div class="export-option-desc">Executive summary, logo, charts &amp; audit table</div>
+          </button>
+          <button type="button" class="export-option-btn" onclick="selectExportFormat('excel')">
+            <div class="export-option-title">Excel Workbook (.xlsx)</div>
+            <div class="export-option-desc">Summary &amp; full asset list incl. warranty expiry</div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const CONFIG = {
       pollIntervalSeconds: 30,
       companyLogoUrl: "https://hajaru-hub.github.io/Test1/logo.png"
     };
 
-    // Unified Brand Color Tokens
-    const BRAND_COLORS = {
+    const PALETTE = ["#6b469b", "#0284c7", "#0d9488", "#ea580c", "#4f46e5", "#059669", "#d97706", "#475569", "#2563eb"];
+
+    // Corporate Brand Palette (used for Exported PDF Report only)
+    const PDF_BRAND = {
       purple: "#5b3a8b",
-      purpleSoft: "#7c5cad",
       charcoal: "#1e293b",
       emerald: "#10b981",
       amber: "#f59e0b",
@@ -365,63 +326,20 @@
     let chartWorkbaseInstance = null;
     let cachedLogoData = null;
 
-    // Custom Chart.js Plugin: Direct Data Labels at Bar Ends
-    const horizontalBarLabelsPlugin = {
-      id: "horizontalBarLabels",
-      afterDatasetsDraw(chart, args, pluginOptions) {
-        if (!pluginOptions || !pluginOptions.enabled) return;
-        const { ctx } = chart;
-        const dataset = chart.data.datasets[0];
-        const meta = chart.getDatasetMeta(0);
-        if (!dataset || !meta || !meta.data) return;
+    function openExportModal() {
+      const modalEl = document.getElementById("exportModal");
+      const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+      modal.show();
+    }
 
-        ctx.save();
-        ctx.font = pluginOptions.font || "600 11px 'Inter', 'Segoe UI', sans-serif";
-        ctx.fillStyle = pluginOptions.color || "#1e293b";
-        ctx.textAlign = "left";
-        ctx.textBaseline = "middle";
+    function selectExportFormat(format) {
+      const modalEl = document.getElementById("exportModal");
+      const modal = bootstrap.Modal.getInstance(modalEl);
+      if (modal) modal.hide();
 
-        meta.data.forEach((bar, index) => {
-          const val = dataset.data[index];
-          const label = pluginOptions.formatter ? pluginOptions.formatter(val, index) : String(val);
-          ctx.fillText(label, bar.x + 6, bar.y);
-        });
-        ctx.restore();
-      }
-    };
-
-    // Custom Chart.js Plugin: Donut Center Callout
-    const donutCenterTextPlugin = {
-      id: "donutCenterText",
-      afterDraw(chart, args, pluginOptions) {
-        if (!pluginOptions || !pluginOptions.enabled) return;
-        const { ctx, chartArea } = chart;
-        if (!chartArea) return;
-
-        const centerX = (chartArea.left + chartArea.right) / 2;
-        const centerY = (chartArea.top + chartArea.bottom) / 2;
-
-        ctx.save();
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-
-        ctx.font = pluginOptions.mainFont || "700 22px 'Inter', 'Segoe UI', sans-serif";
-        ctx.fillStyle = "#0f172a";
-        ctx.fillText(pluginOptions.mainText || "0", centerX, centerY - 11);
-
-        ctx.font = pluginOptions.subFont || "600 9px 'Inter', 'Segoe UI', sans-serif";
-        ctx.fillStyle = "#64748b";
-        ctx.fillText(pluginOptions.subText || "TOTAL ASSETS", centerX, centerY + 5);
-
-        if (pluginOptions.accentText) {
-          ctx.font = pluginOptions.accentFont || "700 10px 'Inter', 'Segoe UI', sans-serif";
-          ctx.fillStyle = "#5b3a8b";
-          ctx.fillText(pluginOptions.accentText, centerX, centerY + 19);
-        }
-
-        ctx.restore();
-      }
-    };
+      if (format === "pdf") exportPDFReport();
+      else if (format === "excel") exportExcelReport();
+    }
 
     function createDefaultEmblemLogo() {
       const canvas = document.createElement("canvas");
@@ -595,6 +513,7 @@
               isOver5Years: parsedDate !== null && parsedDate < fiveYearsAgo
             };
           })
+          // Automatically skips ghost/blank SharePoint rows
           .filter(item => !(item.Name === "N/A" && item.SerialNumber === "N/A" && item.Brand === "N/A"));
 
         detectDuplicateSerials(rawListItems);
@@ -690,8 +609,7 @@
         const catMatch = catVal === "All" || item.Category === catVal;
         const ageMatch = ageVal === "All" ||
           (ageVal === "Over5" && item.hasValidDate && item.isOver5Years) ||
-          (ageVal === "Under5" && item.hasValidDate && !item.isOver5Years) ||
-          (ageVal === "WarrantyExpired" && item.WarrantyState === "expired");
+          (ageVal === "Under5" && item.hasValidDate && !item.isOver5Years);
 
         return textMatch && cMatch && wMatch && sMatch && catMatch && ageMatch;
       });
@@ -737,24 +655,18 @@
         else unassigned++;
       });
 
-      const totalAssets = items.length;
-      const pct = (n) => totalAssets > 0 ? ((n / totalAssets) * 100).toFixed(1) : "0.0";
-
       return {
-        totalAssets,
+        totalAssets: items.length,
         totalStaff: uniqueStaffIds.size,
         inUse,
         inStock,
         repair,
         unassigned,
-        inUsePct: pct(inUse),
-        inStockPct: pct(inStock),
-        repairPct: pct(repair),
-        unassignedPct: pct(unassigned),
         expiredWarranties: items.filter(i => i.WarrantyState === "expired").length
       };
     }
 
+    // Dashboard KPIs (original 4-card layout: Total Staff = unique staff count)
     function updateKPIs(items) {
       const kpis = calculateKPIs(items);
       document.getElementById("kpi-total").innerText   = kpis.totalStaff;
@@ -764,10 +676,10 @@
     }
 
     function getBadgeClass(status) {
-      const cat = normalizeStatusCategory(status);
-      if (cat === "inuse") return "badge-inuse";
-      if (cat === "instock") return "badge-instock";
-      if (cat === "repair") return "badge-repair";
+      const s = status.toLowerCase();
+      if (s === "in use") return "badge-inuse";
+      if (s === "in stock" || s === "available") return "badge-instock";
+      if (s === "repair") return "badge-repair";
       return "badge-default";
     }
 
@@ -788,7 +700,7 @@
           <tr>
             <td><span class="badge-status ${getBadgeClass(item.Status)}">${item.Status}</span></td>
             <td>${item.Company}</td>
-            <td>${item.Name}</td>
+            <td class="fw-bold">${item.Name}</td>
             <td>${item.Brand}</td>
             <td>${item.Model}</td>
             <td>${serialCell}</td>
@@ -799,198 +711,105 @@
     }
 
     function countByProperty(items, prop) {
-      return items.reduce((acc, curr) => {
-        const v = curr[prop] || "N/A";
-        acc[v] = (acc[v] || 0) + 1;
-        return acc;
-      }, {});
+      return items.reduce((acc, curr) => { const v = curr[prop] || "N/A"; acc[v] = (acc[v] || 0) + 1; return acc; }, {});
     }
 
-    // Build sorted data structures for charts (shared by Live Dashboard & PDF Export)
-    function buildChartDatasets(items) {
-      const kpis = calculateKPIs(items);
-
-      // 1. Status Split (Ordered & Brand-Matched)
-      const statusCounts = countByProperty(items, "Status");
-      const statusPriority = { inuse: 1, instock: 2, repair: 3, unassigned: 4 };
-      const sortedStatusEntries = Object.entries(statusCounts).sort((a, b) => {
-        const pa = statusPriority[normalizeStatusCategory(a[0])] || 9;
-        const pb = statusPriority[normalizeStatusCategory(b[0])] || 9;
-        return pa - pb || b[1] - a[1];
-      });
-
-      const statusLabels = sortedStatusEntries.map(([label]) => label);
-      const statusValues = sortedStatusEntries.map(([, val]) => val);
-      const statusColors = sortedStatusEntries.map(([label]) => {
-        const cat = normalizeStatusCategory(label);
-        if (cat === "inuse") return BRAND_COLORS.purple;
-        if (cat === "instock") return BRAND_COLORS.emerald;
-        if (cat === "repair") return BRAND_COLORS.amber;
-        return BRAND_COLORS.slate;
-      });
-
-      // 2. Company Breakdown (Sorted Descending)
-      const compCounts = countByProperty(items, "Company");
-      const sortedCompanies = Object.entries(compCounts).sort((a, b) => b[1] - a[1]);
-      const companyLabels = sortedCompanies.map(([k]) => k);
-      const companyValues = sortedCompanies.map(([, v]) => v);
-
-      // 3. Work Base Distribution (Sorted Descending, Top 6 + Others)
-      const wbCounts = countByProperty(items, "Workbase");
-      const sortedWorkbases = Object.entries(wbCounts).sort((a, b) => b[1] - a[1]);
-      let workbaseEntries = sortedWorkbases;
-      if (sortedWorkbases.length > 6) {
-        const top6 = sortedWorkbases.slice(0, 6);
-        const othersSum = sortedWorkbases.slice(6).reduce((sum, [, cnt]) => sum + cnt, 0);
-        workbaseEntries = [...top6, ["Others", othersSum]];
-      }
-      const workbaseLabels = workbaseEntries.map(([k]) => k);
-      const workbaseValues = workbaseEntries.map(([, v]) => v);
-
-      return {
-        kpis,
-        statusLabels,
-        statusValues,
-        statusColors,
-        companyLabels,
-        companyValues,
-        workbaseLabels,
-        workbaseValues
-      };
-    }
-
+    // Dashboard Charts (original layout & palette untouched)
     function renderCharts(items) {
-      const data = buildChartDatasets(items);
-      const labelFont = { family: "'Inter', 'Segoe UI', sans-serif", size: 10.5, weight: "600" };
-      const tickFont  = { family: "'Inter', 'Segoe UI', sans-serif", size: 10, weight: "500" };
+      const labelFont = { family: "'Segoe UI', sans-serif", size: 10, weight: "600" };
+      const numberFont = { family: "'Lora', Georgia, serif", size: 10, weight: "600" };
 
-      // 1. Status Split Donut with Center Callout
+      const statusCounts = countByProperty(items, "Status");
       const ctxStatus = document.getElementById("chartStatus").getContext("2d");
       if (chartStatusInstance) chartStatusInstance.destroy();
       chartStatusInstance = new Chart(ctxStatus, {
         type: "doughnut",
-        data: {
-          labels: data.statusLabels.map((lbl, idx) => `${lbl} (${data.statusValues[idx]})`),
-          datasets: [{
-            data: data.statusValues,
-            backgroundColor: data.statusColors,
-            borderColor: "#ffffff",
-            borderWidth: 2,
-            hoverOffset: 4
-          }]
-        },
-        plugins: [donutCenterTextPlugin],
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: "68%",
-          plugins: {
-            legend: {
-              position: "bottom",
-              labels: { font: labelFont, color: "#1e293b", boxWidth: 10, boxHeight: 10, padding: 10, usePointStyle: true, pointStyle: "circle" }
-            },
-            donutCenterText: {
-              enabled: true,
-              mainText: String(data.kpis.totalAssets),
-              subText: "TOTAL ASSETS",
-              accentText: `${data.kpis.inUsePct}% In Use`
-            }
-          }
-        }
+        data: { labels: Object.keys(statusCounts), datasets: [{ data: Object.values(statusCounts), backgroundColor: ["#2563eb", "#16a34a", "#4f46e5", "#dc2626"], borderWidth: 2 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { font: labelFont, color: "#0f172a", boxWidth: 12 } } } }
       });
 
-      // 2. Company Breakdown (Sorted Descending + Direct Data Labels)
+      const compCounts = countByProperty(items, "Company");
       const ctxComp = document.getElementById("chartCompany").getContext("2d");
       if (chartCompanyInstance) chartCompanyInstance.destroy();
       chartCompanyInstance = new Chart(ctxComp, {
         type: "bar",
-        data: {
-          labels: data.companyLabels,
-          datasets: [{
-            data: data.companyValues,
-            backgroundColor: BRAND_COLORS.purple,
-            borderRadius: 4,
-            barPercentage: 0.72
-          }]
-        },
-        plugins: [horizontalBarLabelsPlugin],
-        options: {
-          indexAxis: "y",
-          responsive: true,
-          maintainAspectRatio: false,
-          layout: { padding: { right: 32 } },
-          plugins: {
-            legend: { display: false },
-            horizontalBarLabels: {
-              enabled: true,
-              font: "600 10.5px 'Inter', 'Segoe UI', sans-serif",
-              color: "#1e293b"
-            }
-          },
-          scales: {
-            x: {
-              beginAtZero: true,
-              grid: { color: "#f1f5f9" },
-              ticks: { precision: 0, font: tickFont, color: "#64748b", maxRotation: 0 }
-            },
-            y: {
-              grid: { display: false },
-              ticks: { font: labelFont, color: "#1e293b" }
-            }
-          }
-        }
+        data: { labels: Object.keys(compCounts), datasets: [{ data: Object.values(compCounts), backgroundColor: "#6b469b", borderRadius: 4 }] },
+        options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { stepSize: 1, font: numberFont } }, y: { ticks: { font: labelFont } } } }
       });
 
-      // 3. Work Base Distribution (Sorted Horizontal Bar: Top 6 + Others)
+      const wbCounts = countByProperty(items, "Workbase");
       const ctxWb = document.getElementById("chartWorkbase").getContext("2d");
       if (chartWorkbaseInstance) chartWorkbaseInstance.destroy();
       chartWorkbaseInstance = new Chart(ctxWb, {
-        type: "bar",
-        data: {
-          labels: data.workbaseLabels,
-          datasets: [{
-            data: data.workbaseValues,
-            backgroundColor: data.workbaseLabels.map(lbl => lbl === "Others" ? "#94a3b8" : "#334155"),
-            borderRadius: 4,
-            barPercentage: 0.72
-          }]
-        },
-        plugins: [horizontalBarLabelsPlugin],
-        options: {
-          indexAxis: "y",
-          responsive: true,
-          maintainAspectRatio: false,
-          layout: { padding: { right: 56 } },
-          plugins: {
-            legend: { display: false },
-            horizontalBarLabels: {
-              enabled: true,
-              font: "600 10px 'Inter', 'Segoe UI', sans-serif",
-              color: "#1e293b",
-              formatter: (val) => {
-                const pct = data.kpis.totalAssets > 0 ? ((val / data.kpis.totalAssets) * 100).toFixed(1) : "0.0";
-                return `${val} (${pct}%)`;
-              }
-            }
-          },
-          scales: {
-            x: {
-              beginAtZero: true,
-              grid: { color: "#f1f5f9" },
-              ticks: { precision: 0, font: tickFont, color: "#64748b", maxRotation: 0 }
-            },
-            y: {
-              grid: { display: false },
-              ticks: { font: labelFont, color: "#1e293b" }
-            }
-          }
-        }
+        type: "pie",
+        data: { labels: Object.keys(wbCounts), datasets: [{ data: Object.values(wbCounts), backgroundColor: PALETTE.slice(0, Object.keys(wbCounts).length), borderWidth: 2 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { font: labelFont, color: "#0f172a", boxWidth: 12 } } } }
       });
     }
 
-    // Generate high-DPI print-tailored chart images specifically for the PDF report
+    // ---------- PDF REPORT HELPERS (PDF ONLY — NO PERCENTAGES) ----------
+
+    const pdfCanvasWhiteBgPlugin = {
+      id: "pdfCanvasWhiteBg",
+      beforeDraw(chart) {
+        const { ctx, width, height } = chart;
+        ctx.save();
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, width, height);
+        ctx.restore();
+      }
+    };
+
+    const pdfBarLabelsPlugin = {
+      id: "pdfBarLabels",
+      afterDatasetsDraw(chart, args, pluginOptions) {
+        if (!pluginOptions || !pluginOptions.enabled) return;
+        const { ctx } = chart;
+        const dataset = chart.data.datasets[0];
+        const meta = chart.getDatasetMeta(0);
+        if (!dataset || !meta || !meta.data) return;
+
+        ctx.save();
+        ctx.font = "bold 20px 'Segoe UI', Roboto, Arial, sans-serif";
+        ctx.fillStyle = "#0f172a";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+
+        meta.data.forEach((bar, index) => {
+          ctx.fillText(String(dataset.data[index]), bar.x + 8, bar.y);
+        });
+        ctx.restore();
+      }
+    };
+
+    const pdfDonutCenterPlugin = {
+      id: "pdfDonutCenter",
+      afterDraw(chart, args, pluginOptions) {
+        if (!pluginOptions || !pluginOptions.enabled) return;
+        const { ctx, chartArea } = chart;
+        if (!chartArea) return;
+
+        const centerX = (chartArea.left + chartArea.right) / 2;
+        const centerY = (chartArea.top + chartArea.bottom) / 2;
+
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        ctx.font = "bold 50px 'Segoe UI', Roboto, Arial, sans-serif";
+        ctx.fillStyle = "#0f172a";
+        ctx.fillText(pluginOptions.mainText || "0", centerX, centerY - 10);
+
+        ctx.font = "bold 17px 'Segoe UI', Roboto, Arial, sans-serif";
+        ctx.fillStyle = "#64748b";
+        ctx.fillText(pluginOptions.subText || "TOTAL ASSETS", centerX, centerY + 22);
+
+        ctx.restore();
+      }
+    };
+
     function generatePDFChartImages(items) {
-      const data = buildChartDatasets(items);
+      const kpis = calculateKPIs(items);
       const W = 720;
       const H = 390;
 
@@ -1005,18 +824,37 @@
         return url;
       }
 
+      // 1. Status Split Donut (consistent with PDF KPI colors + total assets in center)
+      const statusCounts = countByProperty(items, "Status");
+      const statusPriority = { inuse: 1, instock: 2, repair: 3, unassigned: 4 };
+      const sortedStatuses = Object.entries(statusCounts).sort((a, b) => {
+        const pa = statusPriority[normalizeStatusCategory(a[0])] || 9;
+        const pb = statusPriority[normalizeStatusCategory(b[0])] || 9;
+        return pa - pb || b[1] - a[1];
+      });
+
+      const statusLabels = sortedStatuses.map(([lbl, val]) => `${lbl} (${val})`);
+      const statusValues = sortedStatuses.map(([, val]) => val);
+      const statusColors = sortedStatuses.map(([lbl]) => {
+        const cat = normalizeStatusCategory(lbl);
+        if (cat === "inuse") return PDF_BRAND.purple;
+        if (cat === "instock") return PDF_BRAND.emerald;
+        if (cat === "repair") return PDF_BRAND.amber;
+        return PDF_BRAND.slate;
+      });
+
       const statusImg = renderOffscreen({
         type: "doughnut",
         data: {
-          labels: data.statusLabels.map((lbl, idx) => `${lbl} (${data.statusValues[idx]})`),
+          labels: statusLabels,
           datasets: [{
-            data: data.statusValues,
-            backgroundColor: data.statusColors,
+            data: statusValues,
+            backgroundColor: statusColors,
             borderColor: "#ffffff",
             borderWidth: 4
           }]
         },
-        plugins: [donutCenterTextPlugin],
+        plugins: [pdfCanvasWhiteBgPlugin, pdfDonutCenterPlugin],
         options: {
           responsive: false,
           animation: false,
@@ -1026,7 +864,7 @@
             legend: {
               position: "right",
               labels: {
-                font: { family: "Helvetica, Arial, sans-serif", size: 22, weight: "bold" },
+                font: { family: "'Segoe UI', Roboto, Arial, sans-serif", size: 22, weight: "bold" },
                 color: "#1e293b",
                 boxWidth: 18,
                 boxHeight: 18,
@@ -1035,59 +873,58 @@
                 pointStyle: "circle"
               }
             },
-            donutCenterText: {
+            pdfDonutCenter: {
               enabled: true,
-              mainText: String(data.kpis.totalAssets),
-              mainFont: "bold 46px Helvetica, Arial, sans-serif",
-              subText: "TOTAL ASSETS",
-              subFont: "bold 17px Helvetica, Arial, sans-serif",
-              accentText: `${data.kpis.inUsePct}% In Use`,
-              accentFont: "bold 20px Helvetica, Arial, sans-serif"
+              mainText: String(kpis.totalAssets),
+              subText: "TOTAL ASSETS"
             }
           }
         }
       });
 
+      // 2. Company Breakdown (sorted descending + direct numeric labels)
+      const sortedCompanies = Object.entries(countByProperty(items, "Company")).sort((a, b) => b[1] - a[1]);
+      const companyLabels = sortedCompanies.map(([k]) => k);
+      const companyValues = sortedCompanies.map(([, v]) => v);
+      const maxCompanyVal = Math.max(1, ...companyValues);
+
       const companyImg = renderOffscreen({
         type: "bar",
         data: {
-          labels: data.companyLabels,
+          labels: companyLabels,
           datasets: [{
-            data: data.companyValues,
-            backgroundColor: BRAND_COLORS.purple,
+            data: companyValues,
+            backgroundColor: PDF_BRAND.purple,
             borderRadius: 6,
             barPercentage: 0.72
           }]
         },
-        plugins: [horizontalBarLabelsPlugin],
+        plugins: [pdfCanvasWhiteBgPlugin, pdfBarLabelsPlugin],
         options: {
           indexAxis: "y",
           responsive: false,
           animation: false,
-          layout: { padding: { top: 6, bottom: 6, left: 6, right: 64 } },
+          layout: { padding: { top: 6, bottom: 6, left: 6, right: 56 } },
           plugins: {
             legend: { display: false },
-            horizontalBarLabels: {
-              enabled: true,
-              font: "bold 21px Helvetica, Arial, sans-serif",
-              color: "#0f172a"
-            }
+            pdfBarLabels: { enabled: true }
           },
           scales: {
             x: {
               beginAtZero: true,
+              suggestedMax: Math.ceil(maxCompanyVal * 1.15),
               grid: { color: "#e2e8f0" },
               ticks: {
                 precision: 0,
                 maxRotation: 0,
-                font: { family: "Helvetica, Arial, sans-serif", size: 18 },
+                font: { family: "'Segoe UI', Roboto, Arial, sans-serif", size: 18 },
                 color: "#64748b"
               }
             },
             y: {
               grid: { display: false },
               ticks: {
-                font: { family: "Helvetica, Arial, sans-serif", size: 20, weight: "bold" },
+                font: { family: "'Segoe UI', Roboto, Arial, sans-serif", size: 20, weight: "bold" },
                 color: "#1e293b"
               }
             }
@@ -1095,50 +932,55 @@
         }
       });
 
+      // 3. Work Base Distribution (sorted horizontal bar: Top 6 + Others, counts only)
+      const sortedWorkbases = Object.entries(countByProperty(items, "Workbase")).sort((a, b) => b[1] - a[1]);
+      let wbEntries = sortedWorkbases;
+      if (sortedWorkbases.length > 6) {
+        const top6 = sortedWorkbases.slice(0, 6);
+        const othersSum = sortedWorkbases.slice(6).reduce((sum, [, cnt]) => sum + cnt, 0);
+        wbEntries = [...top6, ["Others", othersSum]];
+      }
+      const workbaseLabels = wbEntries.map(([k]) => k);
+      const workbaseValues = wbEntries.map(([, v]) => v);
+      const maxWbVal = Math.max(1, ...workbaseValues);
+
       const workbaseImg = renderOffscreen({
         type: "bar",
         data: {
-          labels: data.workbaseLabels,
+          labels: workbaseLabels,
           datasets: [{
-            data: data.workbaseValues,
-            backgroundColor: data.workbaseLabels.map(lbl => lbl === "Others" ? "#94a3b8" : "#334155"),
+            data: workbaseValues,
+            backgroundColor: workbaseLabels.map(lbl => lbl === "Others" ? "#94a3b8" : "#334155"),
             borderRadius: 6,
             barPercentage: 0.72
           }]
         },
-        plugins: [horizontalBarLabelsPlugin],
+        plugins: [pdfCanvasWhiteBgPlugin, pdfBarLabelsPlugin],
         options: {
           indexAxis: "y",
           responsive: false,
           animation: false,
-          layout: { padding: { top: 6, bottom: 6, left: 6, right: 118 } },
+          layout: { padding: { top: 6, bottom: 6, left: 6, right: 56 } },
           plugins: {
             legend: { display: false },
-            horizontalBarLabels: {
-              enabled: true,
-              font: "bold 20px Helvetica, Arial, sans-serif",
-              color: "#0f172a",
-              formatter: (val) => {
-                const pct = data.kpis.totalAssets > 0 ? ((val / data.kpis.totalAssets) * 100).toFixed(1) : "0.0";
-                return `${val} (${pct}%)`;
-              }
-            }
+            pdfBarLabels: { enabled: true }
           },
           scales: {
             x: {
               beginAtZero: true,
+              suggestedMax: Math.ceil(maxWbVal * 1.15),
               grid: { color: "#e2e8f0" },
               ticks: {
                 precision: 0,
                 maxRotation: 0,
-                font: { family: "Helvetica, Arial, sans-serif", size: 18 },
+                font: { family: "'Segoe UI', Roboto, Arial, sans-serif", size: 18 },
                 color: "#64748b"
               }
             },
             y: {
               grid: { display: false },
               ticks: {
-                font: { family: "Helvetica, Arial, sans-serif", size: 20, weight: "bold" },
+                font: { family: "'Segoe UI', Roboto, Arial, sans-serif", size: 20, weight: "bold" },
                 color: "#1e293b"
               }
             }
@@ -1163,7 +1005,7 @@
       if (workbase !== "All") filters.push(`Work Base: ${workbase}`);
       if (status !== "All")   filters.push(`Status: ${status}`);
       if (category !== "All") filters.push(`Category: ${category}`);
-      if (ageEl.value !== "All") filters.push(`Lifecycle/Warranty: ${ageLabel}`);
+      if (ageEl.value !== "All") filters.push(`Asset Age: ${ageLabel}`);
       if (search) filters.push(`Search: "${search}"`);
 
       return filters.length ? filters.join("  |  ") : "All Records (No Filters Applied)";
@@ -1196,12 +1038,11 @@
         hour: "2-digit", minute: "2-digit"
       });
 
-      // 1. Clean White Executive Header with Thin Purple + Flame Orange Bottom Accent Border
+      // 1. Clean White Header with Logo & Thin Purple + Orange Bottom Accent Border
       doc.setFillColor(255, 255, 255);
       doc.rect(0, 0, pageWidth, 27, "F");
 
       let titleStartX = margin;
-
       if (logoData && logoData.dataUrl) {
         const maxLogoW = 34;
         const maxLogoH = 14;
@@ -1234,11 +1075,11 @@
       doc.setTextColor(15, 23, 42);
       doc.text(`Total Assets in Report: ${currentFilteredItems.length}`, pageWidth - margin, 21.5, { align: "right" });
 
-      // Dual-tone bottom accent border (Flame Amber + Corporate Deep Purple)
+      // Dual-tone bottom accent border (Amber #F59E0B + Corporate Purple #5B3A8B)
       const amberWidth = 48;
-      doc.setFillColor(245, 158, 11); // #F59E0B
+      doc.setFillColor(245, 158, 11);
       doc.rect(margin, 26.2, amberWidth, 0.9, "F");
-      doc.setFillColor(91, 58, 139);  // #5B3A8B
+      doc.setFillColor(91, 58, 139);
       doc.rect(margin + amberWidth, 26.2, contentWidth - amberWidth, 0.9, "F");
 
       let cursorY = 30.5;
@@ -1259,44 +1100,19 @@
 
       cursorY += 11.5;
 
-      // 3. Reconciled 5 KPI Cards in PDF (Clipped Rounded Left Accent Borders)
+      // 3. Reconciled 5 KPI Cards (Clipped Rounded Left Accent Borders, No Percentages)
       const kpis = calculateKPIs(currentFilteredItems);
       const kpiCards = [
-        {
-          label: "TOTAL ASSETS",
-          value: String(kpis.totalAssets),
-          sub: `${kpis.totalStaff} Unique Staff`,
-          accent: [30, 41, 59]     // #1E293B Charcoal
-        },
-        {
-          label: "IN USE",
-          value: String(kpis.inUse),
-          sub: `${kpis.inUsePct}% Utilization`,
-          accent: [91, 58, 139]    // #5B3A8B Corporate Purple
-        },
-        {
-          label: "IN STOCK",
-          value: String(kpis.inStock),
-          sub: `${kpis.inStockPct}% Available`,
-          accent: [16, 185, 129]   // #10B981 Muted Emerald Green
-        },
-        {
-          label: "UNDER REPAIR",
-          value: String(kpis.repair),
-          sub: `${kpis.repairPct}% Servicing`,
-          accent: [245, 158, 11]   // #F59E0B Warm Amber/Orange
-        },
-        {
-          label: "UNASSIGNED / N/A",
-          value: String(kpis.unassigned),
-          sub: `${kpis.unassignedPct}% Unassigned`,
-          accent: [148, 163, 184]  // #94A3B8 Neutral Slate Gray
-        }
+        { label: "TOTAL ASSETS", value: String(kpis.totalAssets), sub: `${kpis.totalStaff} Unique Staff`, accent: [30, 41, 59] },
+        { label: "IN USE", value: String(kpis.inUse), sub: "", accent: [91, 58, 139] },
+        { label: "IN STOCK", value: String(kpis.inStock), sub: "", accent: [16, 185, 129] },
+        { label: "UNDER REPAIR", value: String(kpis.repair), sub: "", accent: [245, 158, 11] },
+        { label: "UNASSIGNED / N/A", value: String(kpis.unassigned), sub: "", accent: [148, 163, 184] }
       ];
 
       const cardGap = 3.5;
       const cardWidth = (contentWidth - cardGap * 4) / 5;
-      const cardHeight = 20.5;
+      const cardHeight = 19;
 
       kpiCards.forEach((card, idx) => {
         const x = margin + idx * (cardWidth + cardGap);
@@ -1304,6 +1120,7 @@
         doc.setFillColor(255, 255, 255);
         doc.roundedRect(x, cursorY, cardWidth, cardHeight, 2, 2, "F");
 
+        // Clipped left accent bar matching rounded corners cleanly
         doc.saveGraphicsState();
         doc.roundedRect(x, cursorY, cardWidth, cardHeight, 2, 2, null);
         doc.clip();
@@ -1319,17 +1136,19 @@
         doc.setFont("helvetica", "bold");
         doc.setFontSize(6.8);
         doc.setTextColor(...card.accent);
-        doc.text(card.label, x + 5, cursorY + 5.5);
+        doc.text(card.label, x + 5, cursorY + 5.6);
 
         doc.setFont("helvetica", "bold");
         doc.setFontSize(14);
         doc.setTextColor(15, 23, 42);
-        doc.text(card.value, x + 5, cursorY + 13);
+        doc.text(card.value, x + 5, cursorY + (card.sub ? 12.2 : 13.8));
 
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(6.7);
-        doc.setTextColor(100, 116, 139);
-        doc.text(card.sub, x + 5, cursorY + 17.8);
+        if (card.sub) {
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(6.7);
+          doc.setTextColor(100, 116, 139);
+          doc.text(card.sub, x + 5, cursorY + 16.8);
+        }
       });
 
       cursorY += cardHeight + 4.5;
@@ -1399,7 +1218,7 @@
 
       cursorY += chartBoxH + 5.5;
 
-      // 6. Scannable Detailed Inventory Table (Softened Header, Horizontal Dividers Only, Status Pills, Regular Names)
+      // 6. Scannable Detailed Inventory Table
       doc.setFont("helvetica", "bold");
       doc.setFontSize(8.8);
       doc.setTextColor(15, 23, 42);
@@ -1438,7 +1257,7 @@
           valign: "middle"
         },
         headStyles: {
-          fillColor: [59, 46, 88], // Softened deep slate-purple (#3B2E58)
+          fillColor: [59, 46, 88], // Deep slate-purple header (#3B2E58)
           textColor: [255, 255, 255],
           fontStyle: "bold",
           fontSize: 7.0,
@@ -1461,7 +1280,7 @@
           if (data.section === "body") {
             const rowItem = currentFilteredItems[data.row.index];
 
-            // Capture status text and suppress plain text so we can draw a rounded pill badge
+            // Suppress plain status text so rounded status pill draws cleanly
             if (data.column.index === 1) {
               data.cell.rawStatus = String(data.cell.raw || "N/A");
               data.cell.text = [];
@@ -1496,13 +1315,13 @@
             let bg = [241, 245, 249]; // #F1F5F9 Slate
             let fg = [71, 85, 105];   // #475569
             if (cat === "inuse") {
-              bg = [243, 238, 250];   // #F3EEFA Soft Corporate Purple
+              bg = [243, 238, 250];   // #F3EEFA Soft Purple
               fg = [91, 58, 139];     // #5B3A8B
             } else if (cat === "instock") {
-              bg = [209, 250, 229];   // #D1FAE5 Soft Emerald Green
+              bg = [209, 250, 229];   // #D1FAE5 Soft Emerald
               fg = [6, 95, 70];       // #065F46
             } else if (cat === "repair") {
-              bg = [254, 243, 199];   // #FEF3C7 Soft Warm Amber
+              bg = [254, 243, 199];   // #FEF3C7 Soft Amber
               fg = [146, 64, 14];     // #92400E
             }
 
@@ -1523,7 +1342,7 @@
         }
       });
 
-      // 7. Clean Audit Footer on Every Page
+      // 7. Footer on Every Page
       const totalPages = doc.internal.getNumberOfPages();
       for (let i = 1; i <= totalPages; i++) {
         doc.setPage(i);
@@ -1562,7 +1381,7 @@
         hour: "2-digit", minute: "2-digit"
       });
 
-      // Sheet 1: Executive Summary
+      // Sheet 1: Executive Summary (no percentages)
       const statusCounts = countByProperty(currentFilteredItems, "Status");
       const companyCounts = Object.fromEntries(
         Object.entries(countByProperty(currentFilteredItems, "Company")).sort((a, b) => b[1] - a[1])
