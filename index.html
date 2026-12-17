@@ -121,36 +121,54 @@
       color: var(--brand-purple-dark);
     }
 
+    /* Clean KPI Cards with Clipped Accent Stripe */
     .kpi-card {
       background: #ffffff;
       border-radius: 14px;
       border: 1px solid #e2e8f0;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-      padding: 16px 18px;
+      padding: 18px 20px 18px 22px;
       height: 100%;
       overflow: hidden;
       position: relative;
     }
 
-    .kpi-title { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi-value { font-size: 1.7rem; font-weight: 700; margin-top: 4px; line-height: 1.15; color: var(--text-main); }
-    .kpi-sub   { font-size: 0.72rem; font-weight: 500; color: var(--text-muted); margin-top: 4px; }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 5px;
+    }
 
-    .border-accent-charcoal { border-left: 4px solid #1e293b !important; }
-    .border-accent-purple   { border-left: 4px solid #5b3a8b !important; }
-    .border-accent-emerald  { border-left: 4px solid #10b981 !important; }
-    .border-accent-amber    { border-left: 4px solid #f59e0b !important; }
-    .border-accent-slate    { border-left: 4px solid #94a3b8 !important; }
+    .accent-charcoal::before { background-color: #1e293b; }
+    .accent-purple::before   { background-color: #5b3a8b; }
+    .accent-emerald::before  { background-color: #10b981; }
+    .accent-amber::before    { background-color: #f59e0b; }
+
+    .kpi-title { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.85rem; font-weight: 700; margin-top: 6px; line-height: 1.15; color: var(--text-main); }
 
     /* Duplicate Serial Alert (Hidden automatically when no duplicates exist) */
     .duplicate-banner {
       background: #fef2f2;
       border: 1px solid #fecaca;
-      border-left: 4px solid #dc2626;
       border-radius: 12px;
-      padding: 10px 16px;
+      padding: 10px 16px 10px 19px;
       font-size: 0.82rem;
       color: #991b1b;
+      position: relative;
+      overflow: hidden;
+    }
+    .duplicate-banner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 5px;
+      background-color: #dc2626;
     }
     .dup-chip {
       display: inline-block;
@@ -244,41 +262,30 @@
     <!-- Duplicate Serial Alert (Hidden automatically if no duplicates exist) -->
     <div id="duplicate-alert" class="duplicate-banner mb-3 d-none"></div>
 
-    <!-- Reconciled KPI Cards -->
-    <div class="row row-cols-2 row-cols-md-5 g-3 mb-3">
-      <div class="col">
-        <div class="kpi-card border-accent-charcoal">
-          <div class="kpi-title" style="color: #1e293b;">Total Assets</div>
-          <div class="kpi-value" id="kpi-total-assets">0</div>
-          <div class="kpi-sub" id="kpi-total-staff">0 Unique Staff</div>
+    <!-- Dashboard KPI Cards (4 Cards: Total Staff = Unique Staff Only) -->
+    <div class="row g-3 mb-3">
+      <div class="col-md-3">
+        <div class="kpi-card accent-charcoal">
+          <div class="kpi-title" style="color: #1e293b;">Total Staff</div>
+          <div class="kpi-value" id="kpi-total">0</div>
         </div>
       </div>
-      <div class="col">
-        <div class="kpi-card border-accent-purple">
+      <div class="col-md-3">
+        <div class="kpi-card accent-purple">
           <div class="kpi-title" style="color: #5b3a8b;">In Use</div>
           <div class="kpi-value" id="kpi-inuse">0</div>
-          <div class="kpi-sub" id="kpi-inuse-pct">0.0% Utilization</div>
         </div>
       </div>
-      <div class="col">
-        <div class="kpi-card border-accent-emerald">
-          <div class="kpi-title" style="color: #059669;">In Stock</div>
+      <div class="col-md-3">
+        <div class="kpi-card accent-emerald">
+          <div class="kpi-title" style="color: #059669;">In Stock / Available</div>
           <div class="kpi-value" id="kpi-instock">0</div>
-          <div class="kpi-sub" id="kpi-instock-pct">0.0% Available</div>
         </div>
       </div>
-      <div class="col">
-        <div class="kpi-card border-accent-amber">
+      <div class="col-md-3">
+        <div class="kpi-card accent-amber">
           <div class="kpi-title" style="color: #d97706;">Under Repair</div>
           <div class="kpi-value" id="kpi-repair">0</div>
-          <div class="kpi-sub" id="kpi-repair-pct">0.0% Servicing</div>
-        </div>
-      </div>
-      <div class="col">
-        <div class="kpi-card border-accent-slate">
-          <div class="kpi-title" style="color: #64748b;">Unassigned / N/A</div>
-          <div class="kpi-value" id="kpi-unassigned">0</div>
-          <div class="kpi-sub" id="kpi-unassigned-pct">0.0% Unassigned</div>
         </div>
       </div>
     </div>
@@ -398,17 +405,14 @@
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
 
-        // Primary Big Number
         ctx.font = pluginOptions.mainFont || "700 22px 'Inter', 'Segoe UI', sans-serif";
         ctx.fillStyle = "#0f172a";
         ctx.fillText(pluginOptions.mainText || "0", centerX, centerY - 11);
 
-        // Micro Uppercase Label
         ctx.font = pluginOptions.subFont || "600 9px 'Inter', 'Segoe UI', sans-serif";
         ctx.fillStyle = "#64748b";
         ctx.fillText(pluginOptions.subText || "TOTAL ASSETS", centerX, centerY + 5);
 
-        // Utilization Rate Highlight
         if (pluginOptions.accentText) {
           ctx.font = pluginOptions.accentFont || "700 10px 'Inter', 'Segoe UI', sans-serif";
           ctx.fillStyle = "#5b3a8b";
@@ -753,16 +757,10 @@
 
     function updateKPIs(items) {
       const kpis = calculateKPIs(items);
-      document.getElementById("kpi-total-assets").innerText   = kpis.totalAssets;
-      document.getElementById("kpi-total-staff").innerText    = `${kpis.totalStaff} Unique Staff`;
-      document.getElementById("kpi-inuse").innerText          = kpis.inUse;
-      document.getElementById("kpi-inuse-pct").innerText      = `${kpis.inUsePct}% Utilization`;
-      document.getElementById("kpi-instock").innerText        = kpis.inStock;
-      document.getElementById("kpi-instock-pct").innerText    = `${kpis.inStockPct}% Available`;
-      document.getElementById("kpi-repair").innerText         = kpis.repair;
-      document.getElementById("kpi-repair-pct").innerText     = `${kpis.repairPct}% Servicing`;
-      document.getElementById("kpi-unassigned").innerText     = kpis.unassigned;
-      document.getElementById("kpi-unassigned-pct").innerText = `${kpis.unassignedPct}% Unassigned`;
+      document.getElementById("kpi-total").innerText   = kpis.totalStaff;
+      document.getElementById("kpi-inuse").innerText   = kpis.inUse;
+      document.getElementById("kpi-instock").innerText = kpis.inStock;
+      document.getElementById("kpi-repair").innerText  = kpis.repair;
     }
 
     function getBadgeClass(status) {
@@ -1261,7 +1259,7 @@
 
       cursorY += 11.5;
 
-      // 3. Reconciled 5 KPI Cards (Clipped Rounded Left Accent Borders)
+      // 3. Reconciled 5 KPI Cards in PDF (Clipped Rounded Left Accent Borders)
       const kpis = calculateKPIs(currentFilteredItems);
       const kpiCards = [
         {
@@ -1303,24 +1301,21 @@
       kpiCards.forEach((card, idx) => {
         const x = margin + idx * (cardWidth + cardGap);
 
-        // White card background
         doc.setFillColor(255, 255, 255);
         doc.roundedRect(x, cursorY, cardWidth, cardHeight, 2, 2, "F");
 
-        // Clipped left accent bar so corners match rounded card cleanly
         doc.saveGraphicsState();
         doc.roundedRect(x, cursorY, cardWidth, cardHeight, 2, 2, null);
         doc.clip();
+        doc.discardPath();
         doc.setFillColor(...card.accent);
         doc.rect(x, cursorY, 2.0, cardHeight, "F");
         doc.restoreGraphicsState();
 
-        // Crisp outer border
         doc.setDrawColor(226, 232, 240);
         doc.setLineWidth(0.25);
         doc.roundedRect(x, cursorY, cardWidth, cardHeight, 2, 2, "S");
 
-        // Card Text
         doc.setFont("helvetica", "bold");
         doc.setFontSize(6.8);
         doc.setTextColor(...card.accent);
@@ -1353,6 +1348,7 @@
         doc.saveGraphicsState();
         doc.roundedRect(margin, cursorY, contentWidth, 8.5, 1.8, 1.8, null);
         doc.clip();
+        doc.discardPath();
         doc.setFillColor(220, 38, 38);
         doc.rect(margin, cursorY, 2.0, 8.5, "F");
         doc.restoreGraphicsState();
