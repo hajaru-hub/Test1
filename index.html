@@ -1038,7 +1038,7 @@
         hour: "2-digit", minute: "2-digit"
       });
 
-      // 1. Clean White Header with Logo & Thin Purple + Orange Bottom Accent Border
+      // 1. Clean White Header with Logo & Solid Black Bottom Border
       doc.setFillColor(255, 255, 255);
       doc.rect(0, 0, pageWidth, 27, "F");
 
@@ -1058,12 +1058,12 @@
       doc.setTextColor(15, 23, 42);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(14.5);
-      doc.text("RLIT STAFF IT INVENTORY REPORT", titleStartX, 15.8);
+      doc.text("IT INVENTORY REPORT", titleStartX, 15.8);
 
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8.5);
       doc.setTextColor(71, 85, 105);
-      doc.text("Executive Asset Summary & Audit Listing  |  Reservoir Link Energy Bhd", titleStartX, 21.5);
+      doc.text("RLIT Asset Summary", titleStartX, 21.5);
 
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8.2);
@@ -1075,12 +1075,9 @@
       doc.setTextColor(15, 23, 42);
       doc.text(`Total Assets in Report: ${currentFilteredItems.length}`, pageWidth - margin, 21.5, { align: "right" });
 
-      // Dual-tone bottom accent border (Amber #F59E0B + Corporate Purple #5B3A8B)
-      const amberWidth = 48;
-      doc.setFillColor(245, 158, 11);
-      doc.rect(margin, 26.2, amberWidth, 0.9, "F");
-      doc.setFillColor(91, 58, 139);
-      doc.rect(margin + amberWidth, 26.2, contentWidth - amberWidth, 0.9, "F");
+      // Solid black bottom accent border
+      doc.setFillColor(0, 0, 0);
+      doc.rect(margin, 26.2, contentWidth, 0.9, "F");
 
       let cursorY = 30.5;
 
@@ -1346,7 +1343,7 @@
         doc.setFont("helvetica", "normal");
         doc.setFontSize(7.4);
         doc.setTextColor(100, 116, 139);
-        doc.text("Confidential — Internal IT Audit Use Only | Reservoir Link Energy Bhd", margin, pageHeight - 6.8);
+        doc.text("Confidential — IT Use Only | Reservoir Link Energy Bhd", margin, pageHeight - 6.8);
 
         doc.setFont("helvetica", "bold");
         doc.setTextColor(71, 85, 105);
