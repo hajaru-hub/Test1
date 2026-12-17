@@ -1100,14 +1100,14 @@
 
       cursorY += 11.5;
 
-      // 3. Reconciled 5 KPI Cards (Clipped Rounded Left Accent Borders, No Percentages)
+      // 3. Reconciled 5 KPI Cards (Clipped Rounded Left Accent Borders, No Unique Staff / Percentages)
       const kpis = calculateKPIs(currentFilteredItems);
       const kpiCards = [
-        { label: "TOTAL ASSETS", value: String(kpis.totalAssets), sub: `${kpis.totalStaff} Unique Staff`, accent: [30, 41, 59] },
-        { label: "IN USE", value: String(kpis.inUse), sub: "", accent: [91, 58, 139] },
-        { label: "IN STOCK", value: String(kpis.inStock), sub: "", accent: [16, 185, 129] },
-        { label: "UNDER REPAIR", value: String(kpis.repair), sub: "", accent: [245, 158, 11] },
-        { label: "UNASSIGNED / N/A", value: String(kpis.unassigned), sub: "", accent: [148, 163, 184] }
+        { label: "TOTAL ASSETS", value: String(kpis.totalAssets), accent: [30, 41, 59] },
+        { label: "IN USE", value: String(kpis.inUse), accent: [91, 58, 139] },
+        { label: "IN STOCK", value: String(kpis.inStock), accent: [16, 185, 129] },
+        { label: "UNDER REPAIR", value: String(kpis.repair), accent: [245, 158, 11] },
+        { label: "UNASSIGNED / N/A", value: String(kpis.unassigned), accent: [148, 163, 184] }
       ];
 
       const cardGap = 3.5;
@@ -1141,14 +1141,7 @@
         doc.setFont("helvetica", "bold");
         doc.setFontSize(14);
         doc.setTextColor(15, 23, 42);
-        doc.text(card.value, x + 5, cursorY + (card.sub ? 12.2 : 13.8));
-
-        if (card.sub) {
-          doc.setFont("helvetica", "normal");
-          doc.setFontSize(6.7);
-          doc.setTextColor(100, 116, 139);
-          doc.text(card.sub, x + 5, cursorY + 16.8);
-        }
+        doc.text(card.value, x + 5, cursorY + 13.8);
       });
 
       cursorY += cardHeight + 4.5;
@@ -1218,7 +1211,7 @@
 
       cursorY += chartBoxH + 5.5;
 
-      // 6. Scannable Detailed Inventory Table
+      // 6. Scannable Detailed Inventory Table (Light Gray Header)
       doc.setFont("helvetica", "bold");
       doc.setFontSize(8.8);
       doc.setTextColor(15, 23, 42);
@@ -1257,13 +1250,13 @@
           valign: "middle"
         },
         headStyles: {
-          fillColor: [59, 46, 88], // Deep slate-purple header (#3B2E58)
-          textColor: [255, 255, 255],
+          fillColor: [226, 232, 240], // Light gray header (#E2E8F0)
+          textColor: [30, 41, 59],    // Dark slate text (#1E293B)
           fontStyle: "bold",
           fontSize: 7.0,
           cellPadding: { top: 2.8, right: 2.2, bottom: 2.8, left: 2.2 },
-          lineColor: [91, 58, 139],
-          lineWidth: { top: 0, right: 0, bottom: 0.5, left: 0 }
+          lineColor: [203, 213, 225], // Subtle gray bottom border (#CBD5E1)
+          lineWidth: { top: 0, right: 0, bottom: 0.4, left: 0 }
         },
         alternateRowStyles: {
           fillColor: [248, 250, 252] // #F8FAFC
@@ -1381,7 +1374,7 @@
         hour: "2-digit", minute: "2-digit"
       });
 
-      // Sheet 1: Executive Summary (no percentages)
+      // Sheet 1: Executive Summary (no percentages, no Total Unique Staff)
       const statusCounts = countByProperty(currentFilteredItems, "Status");
       const companyCounts = Object.fromEntries(
         Object.entries(countByProperty(currentFilteredItems, "Company")).sort((a, b) => b[1] - a[1])
@@ -1397,7 +1390,6 @@
         [],
         ["EXECUTIVE KPI SUMMARY", "COUNT"],
         ["Total Assets", kpis.totalAssets],
-        ["Total Unique Staff", kpis.totalStaff],
         ["Assets In Use", kpis.inUse],
         ["Assets In Stock / Available", kpis.inStock],
         ["Assets Under Repair", kpis.repair],
