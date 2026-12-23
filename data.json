@@ -711,7 +711,7 @@
     "Name": "ABDULL MANAF BIN NORDIN",
     "SerialNumber": "PF3RK9FM",
     "StaffID": "PMAX001",
-    "Status": "In Use",
+    "Status": "In Stock",
     "Workbase": "KSB"
   },
   {
@@ -760,7 +760,7 @@
     "DatePurchase": "2024-01-23",
     "ID": 143,
     "Model": "THINKPAD E14 GEN 5",
-    "Name": "SPARE - LENOVO PMAX",
+    "Name": "SPARE - LENOVO PMAX - LBU",
     "SerialNumber": "PF4TXYE9",
     "StaffID": "",
     "Status": "In Stock",
@@ -776,8 +776,8 @@
     "Name": "KHAIRUSAZWAN BIN MOHAMED HANAPI",
     "SerialNumber": "PF3RJ7NA",
     "StaffID": "PMAX006",
-    "Status": "In Use",
-    "Workbase": "TGN"
+    "Status": "In Stock",
+    "Workbase": "KSB"
   },
   {
     "Brand": "LENOVO",
